@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="국민대학교 경영정보학부 학생 김규빈의 가상 자기소개 포트폴리오">
   <title>Stella Kim | MIS Portfolio</title>
+  <script>
+    // 렌더 전 테마 즉시 적용 (다크모드 깜빡임 방지)
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (saved === "dark" || (!saved && prefersDark)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --paper: #f7f5f0;
@@ -14,6 +26,28 @@
       --lime: #dce8a7;
       --line: #d9ddd4;
       --white: #fffefa;
+      /* 파생 색상 (기존 하드코딩 값 변수화) */
+      --lead-ink: #505a53;
+      --soft-ink: #444b45;
+      --interest-bg: #eeeee5;
+      --track-bg: #e7e9e1;
+      --on-green: #ffffff;
+      --card-shadow: #253c2b0d;
+    }
+    [data-theme="dark"] {
+      --paper: #14181a;
+      --ink: #e8ebe6;
+      --muted: #9aa39b;
+      --green: #7fd1a9;
+      --lime: #2d4a3b;
+      --line: #2a3033;
+      --white: #1c2124;
+      --lead-ink: #c3cbc3;
+      --soft-ink: #c3cbc3;
+      --interest-bg: #222a27;
+      --track-bg: #2a3033;
+      --on-green: #0f1412;
+      --card-shadow: #00000040;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -23,7 +57,9 @@
       color: var(--ink);
       font-family: Inter, "Pretendard", "Noto Sans KR", system-ui, -apple-system, sans-serif;
       line-height: 1.65;
+      transition: background-color .3s ease, color .3s ease;
     }
+    @media (prefers-reduced-motion: reduce) { body { transition: none; } }
     a { color: inherit; }
     .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
     header {
@@ -35,6 +71,15 @@
     nav { display: flex; gap: 22px; font-size: .9rem; }
     nav a { text-decoration: none; color: var(--muted); }
     nav a:hover { color: var(--green); }
+    .theme-toggle {
+      flex: none; display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--line); background: var(--white); color: var(--ink);
+      font-size: 1.1rem; line-height: 1; padding: 0; transition: background-color .2s ease, border-color .2s ease;
+    }
+    .theme-toggle:hover { border-color: var(--green); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    .header-right { display: flex; align-items: center; gap: 18px; }
     .hero {
       display: grid; grid-template-columns: 1.25fr .75fr; gap: 50px;
       align-items: center; padding: 92px 0 86px;
@@ -54,22 +99,24 @@
     @media (prefers-reduced-motion: reduce) {
       .h1-char { animation: none; opacity: 1; transform: none; }
     }
-    .lead { max-width: 610px; color: #505a53; font-size: 1.12rem; }
+    .lead { max-width: 610px; color: var(--lead-ink); font-size: 1.12rem; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
     .button {
       display: inline-block; text-decoration: none; border-radius: 8px; padding: 11px 17px;
       font-weight: 700; font-size: .92rem; border: 1px solid var(--green);
     }
-    .button.primary { background: var(--green); color: white; }
+    .button.primary { background: var(--green); color: var(--on-green); }
     .button.secondary { color: var(--green); }
     .profile-card {
       background: var(--white); border: 1px solid var(--line); border-radius: 18px;
-      padding: 26px; box-shadow: 0 16px 50px #253c2b0d; transform: rotate(1.5deg);
+      padding: 26px; box-shadow: 0 16px 50px var(--card-shadow); transform: rotate(1.5deg);
     }
     .avatar {
       aspect-ratio: 1.1; border-radius: 12px; background: var(--green);
-      display: grid; place-items: center; color: var(--lime); font-size: 5rem;
-      font-weight: 800; letter-spacing: -.08em; margin-bottom: 22px;
+      overflow: hidden; margin-bottom: 22px;
+    }
+    .avatar img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
     }
     .profile-card .small { color: var(--muted); font-size: .86rem; }
     .profile-card h2 { margin: 4px 0; font-size: 1.45rem; }
@@ -95,21 +142,22 @@
     .panel li { margin: 8px 0; }
     .interest-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .interest {
-      padding: 17px; border-left: 3px solid var(--green); background: #eeeee5;
+      padding: 17px; border-left: 3px solid var(--green); background: var(--interest-bg);
     }
     .interest strong { display: block; margin-bottom: 4px; }
     .interest span { color: var(--muted); font-size: .9rem; }
     .quote {
-      background: var(--green); color: white; border-radius: 18px; padding: 35px;
+      background: var(--green); color: var(--on-green); border-radius: 18px; padding: 35px;
       font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.35; letter-spacing: -.035em;
     }
-    .quote small { display: block; color: #dce8a7; font-size: .85rem; letter-spacing: 0; margin-top: 18px; }
+    .quote small { display: block; color: #dce8a7; font-size: .85rem; letter-spacing: 0; margin-top: 18px; opacity: .92; }
     .contact {
       display: flex; align-items: center; justify-content: space-between; gap: 24px;
       background: var(--lime); border-radius: 16px; padding: 28px;
     }
+    .contact { color: var(--ink); }
     .contact h3 { font-size: 1.5rem; margin: 0 0 4px; letter-spacing: -.04em; }
-    .contact p { margin: 0; color: #495343; }
+    .contact p { margin: 0; color: var(--muted); }
     .contact a { font-weight: 800; text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
     footer { padding: 25px 0 35px; display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: .82rem; }
     .gb-form { display: grid; gap: 12px; max-width: 560px; }
@@ -121,7 +169,7 @@
     .gb-form input:focus, .gb-form textarea:focus { outline: 2px solid var(--green); outline-offset: 1px; }
     .gb-form textarea { min-height: 92px; resize: vertical; }
     .gb-form button {
-      justify-self: start; border: 1px solid var(--green); background: var(--green); color: #fff;
+      justify-self: start; border: 1px solid var(--green); background: var(--green); color: var(--on-green);
       border-radius: 8px; padding: 11px 20px; font-weight: 700; font-size: .92rem; cursor: pointer;
     }
     .gb-form button:disabled { opacity: .6; cursor: default; }
@@ -133,7 +181,7 @@
     .gb-item .gb-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
     .gb-item .gb-name { font-weight: 700; }
     .gb-item .gb-date { color: var(--muted); font-size: .78rem; }
-    .gb-item .gb-msg { margin: 0; color: #444b45; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .gb-item .gb-msg { margin: 0; color: var(--soft-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
     .cheer-li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .cheer-li > span { flex: 1; }
     .cheer-btn {
@@ -143,8 +191,8 @@
     }
     .cheer-btn:hover { background: var(--lime); }
     .cheer-btn:disabled { opacity: .55; cursor: default; }
-    .cheer-btn.cheered { background: var(--green); color: #fff; }
-    .cheer-btn.cheered:hover { background: #2b4a3b; }
+    .cheer-btn.cheered { background: var(--green); color: var(--on-green); }
+    .cheer-btn.cheered:hover { opacity: .88; }
     .cheer-count { font-variant-numeric: tabular-nums; }
     .work-card {
       background: var(--white); border: 1px solid var(--line); border-radius: 14px;
@@ -160,7 +208,7 @@
     .work-actions .button { flex: none; }
     #toast {
       position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%) translateY(20px);
-      background: var(--green); color: #fff; padding: 13px 22px; border-radius: 999px;
+      background: var(--green); color: var(--on-green); padding: 13px 22px; border-radius: 999px;
       font-size: .95rem; font-weight: 700; box-shadow: 0 10px 30px #253c2b33;
       opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; z-index: 1000;
       max-width: calc(100% - 40px); text-align: center;
@@ -169,8 +217,8 @@
     @media (prefers-reduced-motion: reduce) { #toast { transition: opacity .25s ease; } }
     .chart { display: grid; gap: 14px; max-width: 620px; }
     .chart-row { display: grid; grid-template-columns: 180px 1fr auto; align-items: center; gap: 12px; }
-    .chart-label { font-size: .9rem; color: #444b45; }
-    .chart-track { display: block; background: #e7e9e1; border-radius: 999px; height: 16px; overflow: hidden; align-self: center; }
+    .chart-label { font-size: .9rem; color: var(--soft-ink); }
+    .chart-track { display: block; background: var(--track-bg); border-radius: 999px; height: 16px; overflow: hidden; align-self: center; }
     .chart-bar {
       display: block; height: 16px; width: 0; background: var(--green); border-radius: 999px;
       transition: width .5s ease;
@@ -187,7 +235,8 @@
       .two-col { grid-template-columns: 1fr; }
       .section-head { display: block; }
       .section-note { margin-top: 12px; }
-      nav { gap: 12px; font-size: .8rem; }
+      nav { gap: 12px; font-size: .8rem; flex-wrap: wrap; }
+      .header-right { gap: 10px; }
       .contact { align-items: flex-start; flex-direction: column; }
       footer { flex-direction: column; }
     }
@@ -199,15 +248,18 @@
   <div class="wrap">
     <header>
       <div class="brand">김규빈<span>.</span></div>
-      <nav aria-label="주요 메뉴">
-        <a href="#about">자기소개</a>
-        <a href="#strengths">강점과 단점</a>
-        <a href="#interests">관심사</a>
-        <a href="#works">내가 만든 프로젝트</a>
-        <a href="#cheer-stats">응원 현황</a>
-        <a href="#guestbook">방명록</a>
-        <a href="#contact">연락</a>
-      </nav>
+      <div class="header-right">
+        <nav aria-label="주요 메뉴">
+          <a href="#about">자기소개</a>
+          <a href="#strengths">강점과 단점</a>
+          <a href="#interests">관심사</a>
+          <a href="#works">내가 만든 프로젝트</a>
+          <a href="#cheer-stats">응원 현황</a>
+          <a href="#guestbook">방명록</a>
+          <a href="#contact">연락</a>
+        </nav>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="다크 모드 전환" aria-pressed="false" title="다크/라이트 모드 전환">🌙</button>
+      </div>
     </header>
     <main>
       <section class="hero" style="border-top:0">
@@ -224,7 +276,9 @@
           </div>
         </div>
         <aside class="profile-card" aria-label="프로필 요약">
-          <div class="avatar" aria-hidden="true">S.</div>
+          <div class="avatar">
+            <img src="kookmin-campus.png" alt="국민대학교 본관 캠퍼스 전경" loading="lazy">
+          </div>
           <div class="small">STUDENT PROFILE</div>
           <h2>김규빈</h2>
           <div><a href="https://biz.kookmin.ac.kr/undergraduate/info/intro" target="_blank" rel="noopener">국민대학교 경영정보학부</a></div>
@@ -420,6 +474,47 @@
   <div id="toast" role="status" aria-live="polite"></div>
 
   <script>
+  // ===== 다크/라이트 모드 토글 =====
+  (function () {
+    const root = document.documentElement;
+    const toggle = document.getElementById("themeToggle");
+
+    function apply(theme) {
+      if (theme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        toggle.textContent = "☀️";
+        toggle.setAttribute("aria-pressed", "true");
+        toggle.setAttribute("aria-label", "라이트 모드 전환");
+      } else {
+        root.removeAttribute("data-theme");
+        toggle.textContent = "🌙";
+        toggle.setAttribute("aria-pressed", "false");
+        toggle.setAttribute("aria-label", "다크 모드 전환");
+      }
+    }
+
+    // 초기 테마: 저장값 > 시스템 설정 > 라이트
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch {}
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    apply(saved || (prefersDark ? "dark" : "light"));
+
+    toggle.addEventListener("click", function () {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      apply(next);
+      try { localStorage.setItem("theme", next); } catch {}
+    });
+
+    // 사용자가 직접 고른 적 없으면 시스템 설정 변화에 따라감
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+        let stored = null;
+        try { stored = localStorage.getItem("theme"); } catch {}
+        if (!stored) apply(e.matches ? "dark" : "light");
+      });
+    }
+  })();
+
   // ===== 방명록 설정 =====
   // 브라우저는 Supabase를 직접 호출하지 않고, Netlify 서버 함수를 호출합니다.
   //   브라우저 → /.netlify/functions/guestbook → Supabase
