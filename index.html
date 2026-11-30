@@ -135,6 +135,14 @@
     .card .number { color: var(--green); font-weight: 800; font-size: .8rem; }
     .card h3 { margin: 10px 0 8px; font-size: 1.16rem; }
     .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    /* 강점 = 초록 계열(긍정), 성장 = 앰버 계열(발전 과제) 대비 */
+    .card.strength { background: #eef5f0; border-color: #bcd9c8; border-left: 4px solid var(--green); }
+    .card.strength .number { color: var(--green); }
+    .card.growth { background: #fcf4e8; border-color: #f0d9b0; border-left: 4px solid #d98c20; }
+    .card.growth .number { color: #c47d12; }
+    [data-theme="dark"] .card.strength { background: #18241e; border-color: #2f5742; }
+    [data-theme="dark"] .card.growth { background: #2a2217; border-color: #5c4a28; }
+    [data-theme="dark"] .card.growth .number { color: #e0a84a; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .panel { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
     .panel h3 { margin-top: 0; }
@@ -320,32 +328,32 @@
           <p class="section-note">장점은 구체적인 행동으로 발전시키고, 단점은 관리할 수 있는 습관으로 바꿔가려 합니다.</p>
         </div>
         <div class="grid">
-          <article class="card">
+          <article class="card strength">
             <div class="number">STRENGTH 01</div>
             <h3>끝까지 파고드는 끈기</h3>
             <p>안 되는 일도 쉽게 물러서지 않고, 방법을 바꿔가며 해답을 찾을 때까지 파고듭니다. 결과와 무관하게 끝을 보는 편입니다.</p>
           </article>
-          <article class="card">
+          <article class="card strength">
             <div class="number">STRENGTH 02</div>
             <h3>검증된 성실성</h3>
             <p>맡은 일은 책임지고 완수합니다. 성실함을 인정받아 담당 교수님의 추천으로 학과 프로젝트 사무실 근로에 참여하고 있습니다.</p>
           </article>
-          <article class="card">
+          <article class="card strength">
             <div class="number">STRENGTH 03</div>
             <h3>주도적인 팀 협업</h3>
             <p>조별과제와 콜라톤 등 여러 팀 프로젝트에서 조장을 맡아, 팀원들과 치열하게 소통하며 끝까지 결과물을 완성해 냈습니다.</p>
           </article>
-          <article class="card">
+          <article class="card growth">
             <div class="number">GROWTH 01</div>
             <h3>완벽주의와 고민이 길어짐</h3>
             <p>결과를 잘 내고 싶어 세부 사항을 오래 고민할 때가 있습니다. 우선순위와 마감 시간을 정해 실행력을 높이고 있습니다.</p>
           </article>
-          <article class="card">
+          <article class="card growth">
             <div class="number">GROWTH 02</div>
             <h3>낯선 환경에서 조심스러움</h3>
             <p>새로운 사람이나 활동 앞에서 먼저 망설일 수 있습니다. 작은 역할부터 맡으며 경험의 범위를 넓히고 있습니다.</p>
           </article>
-          <article class="card">
+          <article class="card growth">
             <div class="number">GROWTH 03</div>
             <h3>관심을 실제 결과물로</h3>
             <p>관심사가 넓은 만큼 시작한 일을 끝까지 완성하는 것이 중요합니다. 기록과 포트폴리오로 배움을 눈에 보이게 남기려 합니다.</p>
@@ -387,24 +395,24 @@
         </div>
         <div class="grid">
           <article class="card">
-            <div class="number">ACTIVITY 01</div>
-            <h3>학과 프로젝트 사무실 근로</h3>
-            <p>성실함을 인정받아 담당 교수님의 추천으로 학과 프로젝트 사무실에서 근로하며, 맡은 업무에 꾸준히 참여하고 있습니다.</p>
+            <div class="number">2026 · 1학기</div>
+            <h3>아이디어 콜라톤 — 팀장</h3>
+            <p>마이데이터와 AI를 결합한 구독형 보험 플랫폼 'Livit'을 기획했습니다. 팀장으로서 기획을 총괄하고, 구독료의 기준이 되는 건강·안전 지수 산식을 직접 설계했습니다.</p>
           </article>
           <article class="card">
-            <div class="number">ACTIVITY 02</div>
-            <h3>글로벌 리더 양성 캠프</h3>
-            <p>2026 KMU × UNU × TCU 지속가능 글로벌 리더 양성 캠프 오리엔테이션에 참여하며, 국제 교류와 글로벌 PBL에 관심을 넓혔습니다.</p>
+            <div class="number">2026 · 여름학기</div>
+            <h3>KMU×UNU×TCU 글로벌 캠프</h3>
+            <p>UNU 부트캠프에서 모의 UN 파키스탄 대표로 기조연설·결의안 초안을 발표해 수료증을 받았고, TCU 도쿄도시대학 학생들과 유니버설 디자인 공동 프로젝트를 진행했습니다.</p>
           </article>
           <article class="card">
-            <div class="number">ACTIVITY 03</div>
-            <h3>교내 아이디어 콜라톤</h3>
-            <p>교내 아이디어 콜라톤에 조장으로 참여해, 팀원들과 치열하게 소통하며 끝까지 결과물을 완성했습니다.</p>
+            <div class="number">2026 · 1학기</div>
+            <h3>경영대학 글로벌버디</h3>
+            <p>베트남·멕시코에서 온 유학생과 한 팀이 되어 한 학기 동안 영어로 소통하며 한국 생활 적응을 도왔습니다. 다문화 이해와 영어 회화 역량을 쌓았습니다.</p>
           </article>
           <article class="card">
-            <div class="number">ACTIVITY 04</div>
-            <h3>전공 팀 프로젝트 조장</h3>
-            <p>여러 전공 조별과제에서 주도적으로 조장을 맡아, 역할을 나누고 일정을 관리하며 팀을 결과물까지 이끌었습니다.</p>
+            <div class="number">2026 · 2학기</div>
+            <h3>근로 장학생</h3>
+            <p>성실함을 인정받아 한윤 교수님의 추천으로 일반 근로 장학생으로 참여하며, 프로젝트실 관리 업무를 맡아 꾸준히 수행하고 있습니다.</p>
           </article>
         </div>
       </section>
