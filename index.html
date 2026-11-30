@@ -267,15 +267,16 @@
       <div class="brand">김규빈<span>.</span></div>
       <div class="header-right">
         <nav aria-label="주요 메뉴">
-          <a href="#about">자기소개</a>
-          <a href="#strengths">강점과 단점</a>
-          <a href="#interests">관심사</a>
-          <a href="#activities">참여한 활동</a>
-          <a href="#works">내가 만든 프로젝트</a>
-          <a href="#cheer-stats">응원 현황</a>
-          <a href="#guestbook">방명록</a>
-          <a href="#contact">연락</a>
+          <a href="#about" data-i18n="nav.about">자기소개</a>
+          <a href="#strengths" data-i18n="nav.strengths">강점과 단점</a>
+          <a href="#interests" data-i18n="nav.interests">관심사</a>
+          <a href="#activities" data-i18n="nav.activities">참여한 활동</a>
+          <a href="#works" data-i18n="nav.works">내가 만든 프로젝트</a>
+          <a href="#cheer-stats" data-i18n="nav.cheers">응원 현황</a>
+          <a href="#guestbook" data-i18n="nav.guestbook">방명록</a>
+          <a href="#contact" data-i18n="nav.contact">연락</a>
         </nav>
+        <button type="button" id="langToggle" class="theme-toggle" aria-label="Switch to English" title="한국어 / English" style="width:auto; padding:0 12px; font-size:.82rem; font-weight:700;">EN</button>
         <button type="button" id="themeToggle" class="theme-toggle" aria-label="다크 모드 전환" aria-pressed="false" title="다크/라이트 모드 전환">🌙</button>
       </div>
     </header>
@@ -284,14 +285,14 @@
         <div>
           <span class="eyebrow">MIS STUDENT · INTRODUCTION</span>
           <h1 aria-label="국민대학교 경영정보학부 김규빈입니다."><span aria-hidden="true"><span class="h1-char" style="animation-delay:0s">국</span><span class="h1-char" style="animation-delay:.06s">민</span><span class="h1-char" style="animation-delay:.12s">대</span><span class="h1-char" style="animation-delay:.18s">학</span><span class="h1-char" style="animation-delay:.24s">교</span><br><span class="h1-char" style="animation-delay:.30s">경</span><span class="h1-char" style="animation-delay:.36s">영</span><span class="h1-char" style="animation-delay:.42s">정</span><span class="h1-char" style="animation-delay:.48s">보</span><span class="h1-char" style="animation-delay:.54s">학</span><span class="h1-char" style="animation-delay:.60s">부</span><br><em><span class="h1-char" style="animation-delay:.72s">김</span><span class="h1-char" style="animation-delay:.78s">규</span><span class="h1-char" style="animation-delay:.84s">빈</span></em><span class="h1-char" style="animation-delay:.90s">입</span><span class="h1-char" style="animation-delay:.96s">니</span><span class="h1-char" style="animation-delay:1.02s">다</span><span class="h1-char" style="animation-delay:1.08s">.</span></span></h1>
-          <p class="lead">
+          <p class="lead" data-i18n="hero.lead">
             숫자와 데이터로 기업의 의사결정을 읽어내는 일에 관심이 있는 경영정보학부생입니다.
             재무·회계·금융의 기초 위에 AI·데이터사이언스 역량을 더해, 두 분야를 잇는 사람이 되고자 합니다.
             안 되는 일도 방법을 바꿔가며 끝까지 파고드는 끈기가 저의 가장 큰 무기입니다.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="#about" aria-label="아래 자기소개 섹션으로 이동">저를 더 알아보기 ↓</a>
-            <a class="button secondary" href="mailto:stellagbkim@gmail.com">이메일 보내기 ↗</a>
+            <a class="button primary" href="#about" data-i18n="hero.cta1">저를 더 알아보기 ↓</a>
+            <a class="button secondary" href="mailto:stellagbkim@gmail.com" data-i18n="hero.cta2">이메일 보내기 ↗</a>
           </div>
         </div>
         <aside class="profile-card" aria-label="프로필 요약">
@@ -299,8 +300,8 @@
             <img src="kookmin-campus.png" alt="국민대학교 본관 캠퍼스 전경" loading="lazy">
           </div>
           <div class="small">STUDENT PROFILE</div>
-          <h2>김규빈</h2>
-          <div><a href="https://biz.kookmin.ac.kr/undergraduate/info/intro" target="_blank" rel="noopener">국민대학교 경영정보학부</a></div>
+          <h2 data-i18n="profile.name">김규빈</h2>
+          <div><a href="https://biz.kookmin.ac.kr/undergraduate/info/intro" target="_blank" rel="noopener" data-i18n="profile.dept">국민대학교 경영정보학부</a></div>
           <div class="tags">
             <span class="tag">Finance &amp; Accounting</span>
             <span class="tag">AI &amp; Data Science</span>
@@ -313,17 +314,17 @@
         <div class="section-head">
           <div>
             <div class="section-kicker">01 / About me</div>
-            <h2 class="section-title">숫자로 비즈니스의<br>본질을 읽고 싶습니다.</h2>
+            <h2 class="section-title" data-i18n-html="about.title">숫자로 비즈니스의<br>본질을 읽고 싶습니다.</h2>
           </div>
-          <p class="section-note">
+          <p class="section-note" data-i18n="about.note">
             재무·회계의 기초를 배우며 기업의 의사결정이 결국 숫자로 귀결된다는 점에 흥미를 느꼈고,
             전공인 AI·데이터사이언스 역량을 금융 실무에 접목하는 방향을 찾아가고 있습니다.
           </p>
         </div>
         <div class="quote">
-          경영정보학원론과 비즈니스 AI 실무 수업에서 엑셀·VBA, 손익계산서와 재무제표의 기초를 배우며,
+          <span data-i18n="about.quote">경영정보학원론과 비즈니스 AI 실무 수업에서 엑셀·VBA, 손익계산서와 재무제표의 기초를 배우며,
           자금의 흐름을 읽고 기업의 가치를 분석하는 일이 곧 비즈니스의 본질을 파악하는 핵심이라는 것을 느꼈습니다.
-          이론에만 머무르지 않고 현장의 문제에 직접 부딪히며, 재무·회계의 기초 위에 데이터와 AI를 접목하는 시야를 넓혀 가려 합니다.
+          이론에만 머무르지 않고 현장의 문제에 직접 부딪히며, 재무·회계의 기초 위에 데이터와 AI를 접목하는 시야를 넓혀 가려 합니다.</span>
           <small>MY DIRECTION</small>
         </div>
       </section>
@@ -332,40 +333,40 @@
         <div class="section-head">
           <div>
             <div class="section-kicker">02 / Strengths & growth</div>
-            <h2 class="section-title">제가 가진 강점과<br>앞으로 키워갈 역량</h2>
+            <h2 class="section-title" data-i18n-html="str.title">제가 가진 강점과<br>앞으로 키워갈 역량</h2>
           </div>
-          <p class="section-note">장점은 구체적인 행동으로 발전시키고, 단점은 관리할 수 있는 습관으로 바꿔가려 합니다.</p>
+          <p class="section-note" data-i18n="str.note">장점은 구체적인 행동으로 발전시키고, 단점은 관리할 수 있는 습관으로 바꿔가려 합니다.</p>
         </div>
         <div class="grid">
           <article class="card strength">
             <div class="number">STRENGTH 01</div>
-            <h3>끝까지 파고드는 끈기</h3>
-            <p>안 되는 일도 쉽게 물러서지 않고, 방법을 바꿔가며 해답을 찾을 때까지 파고듭니다. 결과와 무관하게 끝을 보는 편입니다.</p>
+            <h3 data-i18n="str.s1h">끝까지 파고드는 끈기</h3>
+            <p data-i18n="str.s1p">안 되는 일도 쉽게 물러서지 않고, 방법을 바꿔가며 해답을 찾을 때까지 파고듭니다. 결과와 무관하게 끝을 보는 편입니다.</p>
           </article>
           <article class="card strength">
             <div class="number">STRENGTH 02</div>
-            <h3>검증된 성실성</h3>
-            <p>맡은 일은 책임지고 완수합니다. 성실함을 인정받아 담당 교수님의 추천으로 학과 프로젝트 사무실 근로에 참여하고 있습니다.</p>
+            <h3 data-i18n="str.s2h">검증된 성실성</h3>
+            <p data-i18n="str.s2p">맡은 일은 책임지고 완수합니다. 성실함을 인정받아 담당 교수님의 추천으로 학과 프로젝트 사무실 근로에 참여하고 있습니다.</p>
           </article>
           <article class="card strength">
             <div class="number">STRENGTH 03</div>
-            <h3>주도적인 팀 협업</h3>
-            <p>조별과제와 콜라톤 등 여러 팀 프로젝트에서 조장을 맡아, 팀원들과 치열하게 소통하며 끝까지 결과물을 완성해 냈습니다.</p>
+            <h3 data-i18n="str.s3h">주도적인 팀 협업</h3>
+            <p data-i18n="str.s3p">조별과제와 콜라톤 등 여러 팀 프로젝트에서 조장을 맡아, 팀원들과 치열하게 소통하며 끝까지 결과물을 완성해 냈습니다.</p>
           </article>
           <article class="card growth">
             <div class="number">GROWTH 01</div>
-            <h3>완벽주의와 고민이 길어짐</h3>
-            <p>결과를 잘 내고 싶어 세부 사항을 오래 고민할 때가 있습니다. 우선순위와 마감 시간을 정해 실행력을 높이고 있습니다.</p>
+            <h3 data-i18n="str.g1h">완벽주의와 고민이 길어짐</h3>
+            <p data-i18n="str.g1p">결과를 잘 내고 싶어 세부 사항을 오래 고민할 때가 있습니다. 우선순위와 마감 시간을 정해 실행력을 높이고 있습니다.</p>
           </article>
           <article class="card growth">
             <div class="number">GROWTH 02</div>
-            <h3>낯선 환경에서 조심스러움</h3>
-            <p>새로운 사람이나 활동 앞에서 먼저 망설일 수 있습니다. 작은 역할부터 맡으며 경험의 범위를 넓히고 있습니다.</p>
+            <h3 data-i18n="str.g2h">낯선 환경에서 조심스러움</h3>
+            <p data-i18n="str.g2p">새로운 사람이나 활동 앞에서 먼저 망설일 수 있습니다. 작은 역할부터 맡으며 경험의 범위를 넓히고 있습니다.</p>
           </article>
           <article class="card growth">
             <div class="number">GROWTH 03</div>
-            <h3>관심을 실제 결과물로</h3>
-            <p>관심사가 넓은 만큼 시작한 일을 끝까지 완성하는 것이 중요합니다. 기록과 포트폴리오로 배움을 눈에 보이게 남기려 합니다.</p>
+            <h3 data-i18n="str.g3h">관심을 실제 결과물로</h3>
+            <p data-i18n="str.g3p">관심사가 넓은 만큼 시작한 일을 끝까지 완성하는 것이 중요합니다. 기록과 포트폴리오로 배움을 눈에 보이게 남기려 합니다.</p>
           </article>
         </div>
       </section>
@@ -374,22 +375,22 @@
         <div class="section-head">
           <div>
             <div class="section-kicker">03 / Interests</div>
-            <h2 class="section-title">요즘 관심을 두고 있는 것</h2>
+            <h2 class="section-title" data-i18n="int.title">요즘 관심을 두고 있는 것</h2>
           </div>
-          <p class="section-note">요즘 수업과 개인 학습에서 특히 흥미를 느끼는 분야입니다.</p>
+          <p class="section-note" data-i18n="int.note">요즘 수업과 개인 학습에서 특히 흥미를 느끼는 분야입니다.</p>
         </div>
         <div class="interest-list">
           <div class="interest">
-            <strong>재무 · 회계 · 금융</strong>
-            <span>손익계산서·재무제표의 기초를 배우며, 자금의 흐름을 읽고 기업의 가치를 분석하는 일에 흥미를 느꼈습니다. 금융 실무로 역량을 넓히고 싶습니다.</span>
+            <strong data-i18n="int.i1h">재무 · 회계 · 금융</strong>
+            <span data-i18n="int.i1p">손익계산서·재무제표의 기초를 배우며, 자금의 흐름을 읽고 기업의 가치를 분석하는 일에 흥미를 느꼈습니다. 금융 실무로 역량을 넓히고 싶습니다.</span>
           </div>
           <div class="interest">
-            <strong>AI · 데이터사이언스</strong>
-            <span>전공 역량인 데이터 분석과 AI를 재무·회계 분야에 접목해, 숫자와 데이터로 의사결정에 기여하는 방법을 배우고 있습니다.</span>
+            <strong data-i18n="int.i2h">AI · 데이터사이언스</strong>
+            <span data-i18n="int.i2p">전공 역량인 데이터 분석과 AI를 재무·회계 분야에 접목해, 숫자와 데이터로 의사결정에 기여하는 방법을 배우고 있습니다.</span>
           </div>
           <div class="interest">
-            <strong>글로벌 PBL · 외국어</strong>
-            <span>글로벌 PBL 프로그램과 국제 교류 활동에 관심이 있습니다. 다양한 배경의 사람들과 문제를 함께 풀며 시야를 넓히고 싶습니다.</span>
+            <strong data-i18n="int.i3h">글로벌 PBL · 외국어</strong>
+            <span data-i18n="int.i3p">글로벌 PBL 프로그램과 국제 교류 활동에 관심이 있습니다. 다양한 배경의 사람들과 문제를 함께 풀며 시야를 넓히고 싶습니다.</span>
           </div>
         </div>
       </section>
@@ -398,30 +399,30 @@
         <div class="section-head">
           <div>
             <div class="section-kicker">04 / Activities</div>
-            <h2 class="section-title">참여한 활동</h2>
+            <h2 class="section-title" data-i18n="act.title">참여한 활동</h2>
           </div>
-          <p class="section-note">팀 프로젝트와 교내 활동에 주도적으로 참여하며, 끝까지 완성하는 경험을 쌓고 있습니다.</p>
+          <p class="section-note" data-i18n="act.note">팀 프로젝트와 교내 활동에 주도적으로 참여하며, 끝까지 완성하는 경험을 쌓고 있습니다.</p>
         </div>
         <div class="grid">
           <article class="card">
-            <div class="number">2026 · 1학기</div>
-            <h3>아이디어 콜라톤 — 팀장</h3>
-            <p>마이데이터와 AI를 결합한 구독형 보험 플랫폼 'Livit'을 기획했습니다. 팀장으로서 기획을 총괄하고, 구독료의 기준이 되는 건강·안전 지수 산식을 직접 설계했습니다.</p>
+            <div class="number" data-i18n="act.t1d">2026 · 1학기</div>
+            <h3 data-i18n="act.a1h">아이디어 콜라톤 — 팀장</h3>
+            <p data-i18n="act.a1p">마이데이터와 AI를 결합한 구독형 보험 플랫폼 'Livit'을 기획했습니다. 팀장으로서 기획을 총괄하고, 구독료의 기준이 되는 건강·안전 지수 산식을 직접 설계했습니다.</p>
           </article>
           <article class="card">
-            <div class="number">2026 · 여름학기</div>
-            <h3>KMU×UNU×TCU 글로벌 캠프</h3>
-            <p>UNU 부트캠프에서 모의 UN 파키스탄 대표로 기조연설·결의안 초안을 발표해 수료증을 받았고, TCU 도쿄도시대학 학생들과 유니버설 디자인 공동 프로젝트를 진행했습니다.</p>
+            <div class="number" data-i18n="act.t2d">2026 · 여름학기</div>
+            <h3 data-i18n="act.a2h">KMU×UNU×TCU 글로벌 캠프</h3>
+            <p data-i18n="act.a2p">UNU 부트캠프에서 모의 UN 파키스탄 대표로 기조연설·결의안 초안을 발표해 수료증을 받았고, TCU 도쿄도시대학 학생들과 유니버설 디자인 공동 프로젝트를 진행했습니다.</p>
           </article>
           <article class="card">
-            <div class="number">2026 · 1학기</div>
-            <h3>경영대학 글로벌버디</h3>
-            <p>베트남·멕시코에서 온 유학생과 한 팀이 되어 한 학기 동안 영어로 소통하며 한국 생활 적응을 도왔습니다. 다문화 이해와 영어 회화 역량을 쌓았습니다.</p>
+            <div class="number" data-i18n="act.t1d">2026 · 1학기</div>
+            <h3 data-i18n="act.a3h">경영대학 글로벌버디</h3>
+            <p data-i18n="act.a3p">베트남·멕시코에서 온 유학생과 한 팀이 되어 한 학기 동안 영어로 소통하며 한국 생활 적응을 도왔습니다. 다문화 이해와 영어 회화 역량을 쌓았습니다.</p>
           </article>
           <article class="card">
-            <div class="number">2026 · 2학기</div>
-            <h3>근로 장학생</h3>
-            <p>성실함을 인정받아 한윤 교수님의 추천으로 일반 근로 장학생으로 참여하며, 프로젝트실 관리 업무를 맡아 꾸준히 수행하고 있습니다.</p>
+            <div class="number" data-i18n="act.t3d">2026 · 2학기</div>
+            <h3 data-i18n="act.a4h">근로 장학생</h3>
+            <p data-i18n="act.a4p">성실함을 인정받아 한윤 교수님의 추천으로 일반 근로 장학생으로 참여하며, 프로젝트실 관리 업무를 맡아 꾸준히 수행하고 있습니다.</p>
           </article>
         </div>
       </section>
@@ -430,29 +431,29 @@
         <div class="section-head">
           <div>
             <div class="section-kicker">05 / Next steps</div>
-            <h2 class="section-title">배움을 경험으로 연결하기</h2>
+            <h2 class="section-title" data-i18n="nxt.title">배움을 경험으로 연결하기</h2>
           </div>
         </div>
         <div class="two-col">
           <div class="panel">
-            <h3>지금 쌓고 싶은 역량</h3>
+            <h3 data-i18n="nxt.p1h">지금 쌓고 싶은 역량</h3>
             <ul>
-              <li>엑셀과 SQL을 활용해 데이터를 정리하고 분석하는 기초 다지기</li>
-              <li>업무 요구사항과 분석 결과를 문서 및 프레젠테이션으로 명확하게 전달하기</li>
-              <li>영어 자료를 읽고 핵심을 요약하는 연습하기</li>
-              <li>실제 기업의 정보시스템 도입 사례를 조사하고 개선 포인트 정리하기</li>
+              <li data-i18n="nxt.p1a">엑셀과 SQL을 활용해 데이터를 정리하고 분석하는 기초 다지기</li>
+              <li data-i18n="nxt.p1b">업무 요구사항과 분석 결과를 문서 및 프레젠테이션으로 명확하게 전달하기</li>
+              <li data-i18n="nxt.p1c">영어 자료를 읽고 핵심을 요약하는 연습하기</li>
+              <li data-i18n="nxt.p1d">실제 기업의 정보시스템 도입 사례를 조사하고 개선 포인트 정리하기</li>
             </ul>
           </div>
           <div class="panel">
-            <h3>작게 시작할 프로젝트</h3>
+            <h3 data-i18n="nxt.p2h">작게 시작할 프로젝트</h3>
             <ul>
-              <li class="cheer-li"><span>관심 분야의 공개 데이터를 수집해 일관된 항목으로 정리하기</span>
+              <li class="cheer-li"><span data-i18n="nxt.p2a">관심 분야의 공개 데이터를 수집해 일관된 항목으로 정리하기</span>
                 <button class="cheer-btn" data-item="project-data-collect" type="button" aria-pressed="false">👏 <span class="cheer-label">응원</span> <span class="cheer-count">0</span></button></li>
-              <li class="cheer-li"><span>데이터를 정제하고 SQL로 조회할 수 있는 간단한 데이터베이스 만들기</span>
+              <li class="cheer-li"><span data-i18n="nxt.p2b">데이터를 정제하고 SQL로 조회할 수 있는 간단한 데이터베이스 만들기</span>
                 <button class="cheer-btn" data-item="project-db-build" type="button" aria-pressed="false">👏 <span class="cheer-label">응원</span> <span class="cheer-count">0</span></button></li>
-              <li class="cheer-li"><span>조사 과정과 배운 점을 짧은 글로 기록하기</span>
+              <li class="cheer-li"><span data-i18n="nxt.p2c">조사 과정과 배운 점을 짧은 글로 기록하기</span>
                 <button class="cheer-btn" data-item="project-record-writing" type="button" aria-pressed="false">👏 <span class="cheer-label">응원</span> <span class="cheer-count">0</span></button></li>
-              <li class="cheer-li"><span>작업 결과를 한 페이지 포트폴리오로 발전시키기</span>
+              <li class="cheer-li"><span data-i18n="nxt.p2d">작업 결과를 한 페이지 포트폴리오로 발전시키기</span>
                 <button class="cheer-btn" data-item="project-portfolio" type="button" aria-pressed="false">👏 <span class="cheer-label">응원</span> <span class="cheer-count">0</span></button></li>
             </ul>
           </div>
@@ -463,33 +464,33 @@
         <div class="section-head">
           <div>
             <div class="section-kicker">06 / My projects</div>
-            <h2 class="section-title">내가 만든 프로젝트</h2>
+            <h2 class="section-title" data-i18n="wrk.title">내가 만든 프로젝트</h2>
           </div>
-          <p class="section-note">직접 만든 작업물입니다. 플레이해 보고 마음에 들면 응원을 남겨 주세요.</p>
+          <p class="section-note" data-i18n="wrk.note">직접 만든 작업물입니다. 플레이해 보고 마음에 들면 응원을 남겨 주세요.</p>
         </div>
         <article class="work-card">
-          <h3>갤러그 스타일 슈팅 게임</h3>
+          <h3 data-i18n="wrk.p1h">갤러그 스타일 슈팅 게임</h3>
           <img class="work-thumb" src="galaga-screenshot.png" alt="갤러그 스타일 슈팅 게임 플레이 화면 — 적 편대와 플레이어 함선" loading="lazy">
-          <p>HTML Canvas와 바닐라 JavaScript로 만든 슈팅 게임입니다. 적 편대를 모두 격추해 보세요.</p>
+          <p data-i18n="wrk.p1p">HTML Canvas와 바닐라 JavaScript로 만든 슈팅 게임입니다. 적 편대를 모두 격추해 보세요.</p>
           <div class="work-actions">
-            <a class="button primary" href="galaga.html" target="_blank" rel="noopener">게임 플레이 ↗</a>
+            <a class="button primary" href="galaga.html" target="_blank" rel="noopener" data-i18n="wrk.playBtn">게임 플레이 ↗</a>
             <button class="cheer-btn" data-item="work-galaga" type="button" aria-pressed="false">👏 <span class="cheer-label">응원</span> <span class="cheer-count">0</span></button>
           </div>
         </article>
         <article class="work-card">
-          <h3>국민대 학식 품절 &amp; 알레르기 알리미 <span style="font-size:.8rem; font-weight:600; color:var(--green);">· 팀 프로젝트</span></h3>
-          <p>학생이 식당에 가기 전에 오늘 메뉴·품절 예상 시간·알레르기 정보를 미리 확인할 수 있는 웹서비스입니다. 2인 팀 프로젝트로, 저는 AWS(Amplify 배포, Lambda·DynamoDB 회원 API)와 메뉴 크롤러(GitHub Actions 자동화)를 맡았습니다.</p>
+          <h3 data-i18n-html="wrk.p2h">국민대 학식 품절 &amp; 알레르기 알리미 <span style="font-size:.8rem; font-weight:600; color:var(--green);">· 팀 프로젝트</span></h3>
+          <p data-i18n="wrk.p2p">학생이 식당에 가기 전에 오늘 메뉴·품절 예상 시간·알레르기 정보를 미리 확인할 수 있는 웹서비스입니다. 2인 팀 프로젝트로, 저는 AWS(Amplify 배포, Lambda·DynamoDB 회원 API)와 메뉴 크롤러(GitHub Actions 자동화)를 맡았습니다.</p>
           <div class="work-actions">
-            <a class="button primary" href="https://main.d3ge0y95v8622q.amplifyapp.com/" target="_blank" rel="noopener">사이트 보기 ↗</a>
-            <a class="button secondary" href="https://github.com/stellagbkim/school-menu-soldout" target="_blank" rel="noopener">소스 코드 ↗</a>
+            <a class="button primary" href="https://main.d3ge0y95v8622q.amplifyapp.com/" target="_blank" rel="noopener" data-i18n="wrk.siteBtn">사이트 보기 ↗</a>
+            <a class="button secondary" href="https://github.com/stellagbkim/school-menu-soldout" target="_blank" rel="noopener" data-i18n="wrk.codeBtn">소스 코드 ↗</a>
             <button class="cheer-btn" data-item="work-menu" type="button" aria-pressed="false">👏 <span class="cheer-label">응원</span> <span class="cheer-count">0</span></button>
           </div>
         </article>
         <article class="work-card">
-          <h3>Livit — 구독형 마이크로 인슈어런스 <span style="font-size:.8rem; font-weight:600; color:var(--green);">· 기획 / 아이디어 콜라톤</span></h3>
-          <p>마이데이터와 AI를 결합한 구독형 보험 플랫폼 기획입니다. 스마트워치·카드결제·모빌리티 데이터로 매달 리스크 지수를 계산해, 건강하게 생활할수록 보험료가 내려가는 서비스입니다. 팀장으로서 기획을 총괄하고, 구독료의 기준이 되는 건강·안전 지수 산식(지표별 기준·연령대 가중치)을 직접 설계했습니다.</p>
+          <h3 data-i18n-html="wrk.p3h">Livit — 구독형 마이크로 인슈어런스 <span style="font-size:.8rem; font-weight:600; color:var(--green);">· 기획 / 아이디어 콜라톤</span></h3>
+          <p data-i18n="wrk.p3p">마이데이터와 AI를 결합한 구독형 보험 플랫폼 기획입니다. 스마트워치·카드결제·모빌리티 데이터로 매달 리스크 지수를 계산해, 건강하게 생활할수록 보험료가 내려가는 서비스입니다. 팀장으로서 기획을 총괄하고, 구독료의 기준이 되는 건강·안전 지수 산식(지표별 기준·연령대 가중치)을 직접 설계했습니다.</p>
           <div class="work-actions">
-            <button class="button secondary" type="button" disabled title="기획안 파일 준비 중" style="opacity:.55; cursor:default;">기획안 준비 중</button>
+            <button class="button secondary" type="button" disabled title="기획안 파일 준비 중" style="opacity:.55; cursor:default;" data-i18n="wrk.soonBtn">기획안 준비 중</button>
             <button class="cheer-btn" data-item="work-livit" type="button" aria-pressed="false">👏 <span class="cheer-label">응원</span> <span class="cheer-count">0</span></button>
           </div>
         </article>
@@ -499,12 +500,12 @@
         <div class="section-head">
           <div>
             <div class="section-kicker">07 / Cheer stats</div>
-            <h2 class="section-title">응원 현황</h2>
+            <h2 class="section-title" data-i18n="chr.title">응원 현황</h2>
           </div>
-          <p class="section-note">방문자들이 남긴 응원을 항목별로 집계해 보여줍니다. 데이터 시각화에 대한 관심을 작게 적용해 봤습니다.</p>
+          <p class="section-note" data-i18n="chr.note">방문자들이 남긴 응원을 항목별로 집계해 보여줍니다. 데이터 시각화에 대한 관심을 작게 적용해 봤습니다.</p>
         </div>
         <div class="chart" id="cheerChart">
-          <p class="chart-empty" id="chartEmpty">응원 현황을 불러오는 중…</p>
+          <p class="chart-empty" id="chartEmpty" data-i18n="chr.loading">응원 현황을 불러오는 중…</p>
         </div>
       </section>
 
@@ -512,16 +513,16 @@
         <div class="section-head">
           <div>
             <div class="section-kicker">08 / Guestbook</div>
-            <h2 class="section-title">방명록</h2>
+            <h2 class="section-title" data-i18n="gb.title">방명록</h2>
           </div>
-          <p class="section-note">방문해 주셔서 감사합니다. 짧은 한마디를 남겨 주세요. 남긴 글은 모두에게 보입니다.</p>
+          <p class="section-note" data-i18n="gb.note">방문해 주셔서 감사합니다. 짧은 한마디를 남겨 주세요. 남긴 글은 모두에게 보입니다.</p>
         </div>
         <form class="gb-form" id="gbForm" autocomplete="off">
           <div class="gb-row">
-            <input id="gbName" type="text" maxlength="40" placeholder="이름" required aria-label="이름">
+            <input id="gbName" type="text" maxlength="40" placeholder="이름" required aria-label="이름" data-i18n-ph="gb.namePh">
           </div>
-          <textarea id="gbMessage" maxlength="500" placeholder="메시지를 남겨 주세요" required aria-label="메시지"></textarea>
-          <button type="submit" id="gbSubmit">남기기</button>
+          <textarea id="gbMessage" maxlength="500" placeholder="메시지를 남겨 주세요" required aria-label="메시지" data-i18n-ph="gb.msgPh"></textarea>
+          <button type="submit" id="gbSubmit" data-i18n="gb.submit">남기기</button>
           <div class="gb-status" id="gbStatus" role="status" aria-live="polite"></div>
         </form>
         <ul class="gb-list" id="gbList"></ul>
@@ -530,8 +531,8 @@
       <section id="contact">
         <div class="contact">
           <div>
-            <h3>함께 배우고 연결하고 싶습니다.</h3>
-            <p>데이터, 정보시스템, 비즈니스 문제 해결에 관심이 있다면 연락해 주세요.</p>
+            <h3 data-i18n="ct.title">함께 배우고 연결하고 싶습니다.</h3>
+            <p data-i18n="ct.note">데이터, 정보시스템, 비즈니스 문제 해결에 관심이 있다면 연락해 주세요.</p>
           </div>
           <a href="mailto:stellagbkim@gmail.com">stellagbkim@gmail.com ↗</a>
         </div>
@@ -539,7 +540,7 @@
     </main>
 
     <footer>
-      <span>© 2026 김규빈 · 국민대학교 경영정보학부</span>
+      <span data-i18n="footer">© 2026 김규빈 · 국민대학교 경영정보학부</span>
     </footer>
   </div>
 
@@ -583,6 +584,154 @@
         let stored = null;
         try { stored = localStorage.getItem("theme"); } catch {}
         if (!stored) apply(e.matches ? "dark" : "light");
+      });
+    }
+  })();
+
+  // ===== 한국어 / 영어 언어 전환 =====
+  (function () {
+    const I18N = {
+      en: {
+        "nav.about": "About", "nav.strengths": "Strengths", "nav.interests": "Interests",
+        "nav.activities": "Activities", "nav.works": "Projects", "nav.cheers": "Cheers",
+        "nav.guestbook": "Guestbook", "nav.contact": "Contact",
+        "hero.lead": "I'm an MIS student who's drawn to reading a company's decisions through numbers and data. On a foundation of finance and accounting, I want to add AI and data science and become someone who bridges the two fields. My greatest strength is the persistence to keep digging—trying new approaches until I reach an answer.",
+        "hero.cta1": "Learn more about me ↓", "hero.cta2": "Send an email ↗",
+        "profile.name": "Gyubin Kim", "profile.dept": "Kookmin Univ. · Management Information Systems",
+        "about.title": "Reading the essence of<br>business through numbers.",
+        "about.note": "Learning the basics of finance and accounting, I found it fascinating that a company's decisions ultimately come down to numbers. I'm now exploring how to apply my major—AI and data science—to real financial work.",
+        "about.quote": "In Principles of MIS and Business AI Practice, I learned the basics of Excel/VBA, income statements, and financial statements, and realized that reading the flow of money and analyzing a company's value is at the heart of understanding business itself. Rather than staying in theory, I want to tackle real-world problems directly and broaden my view by adding data and AI on top of a finance and accounting foundation.",
+        "str.title": "My strengths and<br>what I'll grow next",
+        "str.note": "I turn strengths into concrete actions, and work to reshape weaknesses into habits I can manage.",
+        "str.s1h": "Persistence to the end",
+        "str.s1p": "Even when things don't work, I don't back down easily—I change my approach and keep digging until I find an answer, seeing things through regardless of the outcome.",
+        "str.s2h": "Proven diligence",
+        "str.s2p": "I take responsibility for what I'm given and see it through. My diligence was recognized with a professor's recommendation for a work-study role at the department project office.",
+        "str.s3h": "Leading team collaboration",
+        "str.s3p": "I've taken the lead in many team projects, from coursework to collabathons, communicating intensely with teammates to complete the work to the end.",
+        "str.g1h": "Perfectionism and over-deliberation",
+        "str.g1p": "Wanting strong results, I sometimes dwell on details too long. I'm raising my execution by setting priorities and deadlines.",
+        "str.g2h": "Cautious in unfamiliar settings",
+        "str.g2p": "I can hesitate at first in front of new people or activities. I'm widening my range of experience by taking on small roles first.",
+        "str.g3h": "Turning interest into results",
+        "str.g3p": "With broad interests, finishing what I start matters most. I make my learning visible through records and a portfolio.",
+        "int.title": "What I'm into these days",
+        "int.note": "Fields I find especially interesting in my classes and self-study right now.",
+        "int.i1h": "Finance · Accounting · Banking",
+        "int.i1p": "Learning the basics of income statements and financial statements, I became interested in reading the flow of money and analyzing a company's value. I'd like to expand into practical finance.",
+        "int.i2h": "AI · Data Science",
+        "int.i2p": "I'm learning how to apply my core skills—data analysis and AI—to finance and accounting, contributing to decisions through numbers and data.",
+        "int.i3h": "Global PBL · Languages",
+        "int.i3p": "I'm interested in global PBL programs and international exchange. I want to broaden my view by solving problems with people from diverse backgrounds.",
+        "act.title": "Activities",
+        "act.note": "I take an active role in team projects and campus activities, building experience in seeing things through to completion.",
+        "act.t1d": "2026 · Spring", "act.t2d": "2026 · Summer", "act.t3d": "2026 · Fall",
+        "act.a1h": "Idea Collabathon — Team Lead",
+        "act.a1p": "I planned 'Livit', a subscription micro-insurance platform combining MyData and AI. As team lead I oversaw the whole plan and personally designed the health and safety index formulas behind the subscription pricing.",
+        "act.a2h": "KMU×UNU×TCU Global Camp",
+        "act.a2p": "At the UNU bootcamp I delivered a keynote and drafted a resolution as Pakistan's delegate in a Model UN and earned a certificate; I also ran a universal-design joint project with students from TCU (Tokyo City University).",
+        "act.a3h": "Business School Global Buddy",
+        "act.a3p": "I teamed up with exchange students from Vietnam and Mexico for a semester, communicating in English and helping them adjust to life in Korea while building cross-cultural understanding and conversation skills.",
+        "act.a4h": "Work-study Scholar",
+        "act.a4p": "With my diligence recognized, I joined as a work-study scholar on Professor Han Yoon's recommendation, steadily handling project-office management tasks.",
+        "nxt.title": "Connecting learning to experience",
+        "nxt.p1h": "Skills I want to build now",
+        "nxt.p1a": "Building a foundation in organizing and analyzing data with Excel and SQL",
+        "nxt.p1b": "Clearly conveying requirements and analysis results in documents and presentations",
+        "nxt.p1c": "Practicing reading English materials and summarizing the key points",
+        "nxt.p1d": "Researching real companies' IS adoption cases and noting improvement points",
+        "nxt.p2h": "Projects to start small",
+        "nxt.p2a": "Collecting public data in my field of interest and organizing it into consistent fields",
+        "nxt.p2b": "Cleaning data and building a simple database queryable with SQL",
+        "nxt.p2c": "Recording the research process and lessons learned in short write-ups",
+        "nxt.p2d": "Growing the work into a one-page portfolio",
+        "wrk.title": "My projects",
+        "wrk.note": "Things I built myself. Try them out and leave a cheer if you like them.",
+        "wrk.p1h": "Galaga-style Shooting Game",
+        "wrk.p1p": "A shooting game built with HTML Canvas and vanilla JavaScript. Try shooting down the whole enemy fleet.",
+        "wrk.p2h": "KMU Cafeteria Sold-out &amp; Allergy Alert <span style=\"font-size:.8rem; font-weight:600; color:var(--green);\">· Team project</span>",
+        "wrk.p2p": "A web service that lets students check today's menu, estimated sold-out times, and allergy info before heading to the cafeteria. A 2-person team project; I handled AWS (Amplify deploy, Lambda·DynamoDB user API) and the menu crawler (GitHub Actions automation).",
+        "wrk.p3h": "Livit — Subscription Micro-insurance <span style=\"font-size:.8rem; font-weight:600; color:var(--green);\">· Planning / Idea Collabathon</span>",
+        "wrk.p3p": "A planned subscription insurance platform combining MyData and AI. It computes a monthly risk index from smartwatch, card-payment, and mobility data, lowering premiums the healthier you live. As team lead I oversaw the plan and designed the health/safety index formulas (per-metric criteria and age-group weights).",
+        "wrk.playBtn": "Play game ↗", "wrk.siteBtn": "Visit site ↗", "wrk.codeBtn": "Source code ↗", "wrk.soonBtn": "Plan coming soon",
+        "chr.title": "Cheer stats",
+        "chr.note": "Cheers left by visitors, tallied by item. A small nod to my interest in data visualization.",
+        "chr.loading": "Loading cheers…",
+        "gb.title": "Guestbook",
+        "gb.note": "Thanks for visiting. Leave a short note—your message is visible to everyone.",
+        "gb.namePh": "Name", "gb.msgPh": "Leave a message", "gb.submit": "Post",
+        "ct.title": "I'd love to learn and connect together.",
+        "ct.note": "If you're interested in data, information systems, or solving business problems, reach out.",
+        "footer": "© 2026 Gyubin Kim · Kookmin University, Management Information Systems"
+      }
+    };
+
+    const root = document.documentElement;
+    const btn = document.getElementById("langToggle");
+    const heroH1 = document.querySelector(".hero h1");
+    const heroH1KoHTML = heroH1 ? heroH1.innerHTML : "";
+    const brandEl = document.querySelector(".brand");
+
+    // 원문(한국어) 저장: 최초 1회
+    function cacheKo() {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        if (!el.hasAttribute("data-ko")) el.setAttribute("data-ko", el.textContent);
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        if (!el.hasAttribute("data-ko-html")) el.setAttribute("data-ko-html", el.innerHTML);
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+        if (!el.hasAttribute("data-ko-ph")) el.setAttribute("data-ko-ph", el.getAttribute("placeholder") || "");
+      });
+    }
+
+    function apply(lang) {
+      const dict = I18N[lang];
+      // 텍스트
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (lang === "en" && dict && dict[key] != null) el.textContent = dict[key];
+        else el.textContent = el.getAttribute("data-ko");
+      });
+      // HTML 포함 요소
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        if (lang === "en" && dict && dict[key] != null) el.innerHTML = dict[key];
+        else el.innerHTML = el.getAttribute("data-ko-html");
+      });
+      // placeholder
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+        const key = el.getAttribute("data-i18n-ph");
+        if (lang === "en" && dict && dict[key] != null) el.setAttribute("placeholder", dict[key]);
+        else el.setAttribute("placeholder", el.getAttribute("data-ko-ph"));
+      });
+      // 히어로 제목 (글자 애니메이션 구조라 통째 교체)
+      if (heroH1) {
+        if (lang === "en") {
+          heroH1.innerHTML = '<span class="h1-char" style="opacity:1">Gyubin&nbsp;Kim,</span><br><span class="h1-char" style="opacity:1">Kookmin University</span><br><em><span class="h1-char" style="opacity:1">MIS&nbsp;Student.</span></em>';
+        } else {
+          heroH1.innerHTML = heroH1KoHTML;
+        }
+      }
+      if (brandEl) brandEl.innerHTML = lang === "en" ? 'Gyubin Kim<span>.</span>' : '김규빈<span>.</span>';
+      // 버튼 라벨 + lang 속성
+      root.setAttribute("lang", lang === "en" ? "en" : "ko");
+      if (btn) {
+        btn.textContent = lang === "en" ? "한국어" : "EN";
+        btn.setAttribute("aria-label", lang === "en" ? "한국어로 전환" : "Switch to English");
+      }
+    }
+
+    cacheKo();
+    let saved = null;
+    try { saved = localStorage.getItem("lang"); } catch {}
+    if (saved === "en") apply("en");
+
+    if (btn) {
+      btn.addEventListener("click", function () {
+        const next = root.getAttribute("lang") === "en" ? "ko" : "en";
+        apply(next);
+        try { localStorage.setItem("lang", next); } catch {}
       });
     }
   })();
