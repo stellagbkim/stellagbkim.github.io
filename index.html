@@ -249,6 +249,15 @@
       footer { flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    /* 스크롤 시 섹션 등장 애니메이션 */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
   </style>
 </head>
   
@@ -476,6 +485,14 @@
             <button class="cheer-btn" data-item="work-menu" type="button" aria-pressed="false">👏 <span class="cheer-label">응원</span> <span class="cheer-count">0</span></button>
           </div>
         </article>
+        <article class="work-card">
+          <h3>Livit — 구독형 마이크로 인슈어런스 <span style="font-size:.8rem; font-weight:600; color:var(--green);">· 기획 / 아이디어 콜라톤</span></h3>
+          <p>마이데이터와 AI를 결합한 구독형 보험 플랫폼 기획입니다. 스마트워치·카드결제·모빌리티 데이터로 매달 리스크 지수를 계산해, 건강하게 생활할수록 보험료가 내려가는 서비스입니다. 팀장으로서 기획을 총괄하고, 구독료의 기준이 되는 건강·안전 지수 산식(지표별 기준·연령대 가중치)을 직접 설계했습니다.</p>
+          <div class="work-actions">
+            <button class="button secondary" type="button" disabled title="기획안 파일 준비 중" style="opacity:.55; cursor:default;">기획안 준비 중</button>
+            <button class="cheer-btn" data-item="work-livit" type="button" aria-pressed="false">👏 <span class="cheer-label">응원</span> <span class="cheer-count">0</span></button>
+          </div>
+        </article>
       </section>
 
       <section id="cheer-stats">
@@ -568,6 +585,27 @@
         if (!stored) apply(e.matches ? "dark" : "light");
       });
     }
+  })();
+
+  // ===== 스크롤 시 섹션 등장 애니메이션 =====
+  (function () {
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const targets = document.querySelectorAll("main > section");
+    targets.forEach(el => el.classList.add("reveal"));
+
+    if (reduce || !("IntersectionObserver" in window)) {
+      targets.forEach(el => el.classList.add("is-visible"));
+      return;
+    }
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    targets.forEach(el => io.observe(el));
   })();
 
   // ===== 방명록 설정 =====
@@ -687,7 +725,8 @@
     "project-record-writing": "조사·배운 점 기록",
     "project-portfolio": "한 페이지 포트폴리오",
     "work-galaga": "갤러그 슈팅 게임",
-    "work-menu": "학식 품절 알리미 (팀)"
+    "work-menu": "학식 품절 알리미 (팀)",
+    "work-livit": "Livit 보험 기획 (팀장)"
   };
   const chartEl = document.getElementById("cheerChart");
   const chartEmptyEl = document.getElementById("chartEmpty");
