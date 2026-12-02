@@ -249,6 +249,24 @@
       footer { flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    /* 스크롤 진행 바 */
+    #progressBar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--green); z-index: 1100; transition: width .1s ease;
+    }
+    /* 맨 위로 가기 버튼 */
+    #toTop {
+      position: fixed; right: 20px; bottom: 20px; z-index: 1050;
+      width: 44px; height: 44px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--line); background: var(--white); color: var(--ink);
+      font-size: 1.1rem; line-height: 1; display: grid; place-items: center;
+      opacity: 0; pointer-events: none; transform: translateY(10px);
+      transition: opacity .25s ease, transform .25s ease, background-color .2s ease;
+      box-shadow: 0 6px 20px var(--card-shadow);
+    }
+    #toTop.show { opacity: 1; pointer-events: auto; transform: none; }
+    #toTop:hover { border-color: var(--green); }
+    #toTop:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
     /* 스크롤 시 섹션 등장 애니메이션 */
     .reveal {
       opacity: 0; transform: translateY(24px);
@@ -490,7 +508,7 @@
           <h3 data-i18n-html="wrk.p3h">Livit — 구독형 마이크로 인슈어런스 <span style="font-size:.8rem; font-weight:600; color:var(--green);">· 기획 / 아이디어 콜라톤</span></h3>
           <p data-i18n="wrk.p3p">마이데이터와 AI를 결합한 구독형 보험 플랫폼 기획입니다. 스마트워치·카드결제·모빌리티 데이터로 매달 리스크 지수를 계산해, 건강하게 생활할수록 보험료가 내려가는 서비스입니다. 팀장으로서 기획을 총괄하고, 구독료의 기준이 되는 건강·안전 지수 산식(지표별 기준·연령대 가중치)을 직접 설계했습니다.</p>
           <div class="work-actions">
-            <button class="button secondary" type="button" disabled title="기획안 파일 준비 중" style="opacity:.55; cursor:default;" data-i18n="wrk.soonBtn">기획안 준비 중</button>
+            <span class="tag" style="background:#eff6ff; color:var(--green); border:1px solid var(--line);" data-i18n="wrk.soonBtn">아이디어 콜라톤 기획 · 팀장</span>
             <button class="cheer-btn" data-item="work-livit" type="button" aria-pressed="false">👏 <span class="cheer-label">응원</span> <span class="cheer-count">0</span></button>
           </div>
         </article>
@@ -543,6 +561,9 @@
       <span data-i18n="footer">© 2026 김규빈 · 국민대학교 경영정보학부</span>
     </footer>
   </div>
+
+  <div id="progressBar" aria-hidden="true"></div>
+  <button type="button" id="toTop" aria-label="맨 위로 가기" title="맨 위로">↑</button>
 
   <div id="toast" role="status" aria-live="polite"></div>
 
@@ -653,7 +674,7 @@
         "wrk.p2p": "A web service that lets students check today's menu, estimated sold-out times, and allergy info before heading to the cafeteria. A 2-person team project; I handled AWS (Amplify deploy, Lambda·DynamoDB user API) and the menu crawler (GitHub Actions automation).",
         "wrk.p3h": "Livit — Subscription Micro-insurance <span style=\"font-size:.8rem; font-weight:600; color:var(--green);\">· Planning / Idea Collabathon</span>",
         "wrk.p3p": "A planned subscription insurance platform combining MyData and AI. It computes a monthly risk index from smartwatch, card-payment, and mobility data, lowering premiums the healthier you live. As team lead I oversaw the plan and designed the health/safety index formulas (per-metric criteria and age-group weights).",
-        "wrk.playBtn": "Play game ↗", "wrk.siteBtn": "Visit site ↗", "wrk.codeBtn": "Source code ↗", "wrk.soonBtn": "Plan coming soon",
+        "wrk.playBtn": "Play game ↗", "wrk.siteBtn": "Visit site ↗", "wrk.codeBtn": "Source code ↗", "wrk.soonBtn": "Idea Collabathon · Team Lead",
         "chr.title": "Cheer stats",
         "chr.note": "Cheers left by visitors, tallied by item. A small nod to my interest in data visualization.",
         "chr.loading": "Loading cheers…",
@@ -755,6 +776,31 @@
       });
     }, { threshold: 0.12 });
     targets.forEach(el => io.observe(el));
+  })();
+
+  // ===== 스크롤 진행 바 + 맨 위로 버튼 =====
+  (function () {
+    const bar = document.getElementById("progressBar");
+    const toTop = document.getElementById("toTop");
+
+    function onScroll() {
+      const doc = document.documentElement;
+      const scrollTop = doc.scrollTop || document.body.scrollTop;
+      const height = doc.scrollHeight - doc.clientHeight;
+      const pct = height > 0 ? (scrollTop / height) * 100 : 0;
+      if (bar) bar.style.width = pct + "%";
+      if (toTop) toTop.classList.toggle("show", scrollTop > 400);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    if (toTop) {
+      toTop.addEventListener("click", function () {
+        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      });
+    }
   })();
 
   // ===== 방명록 설정 =====
