@@ -238,6 +238,18 @@
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     @media (prefers-reduced-motion: reduce) { #toast { transition: opacity .25s ease; } }
+    .stat-dash {
+      display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px;
+    }
+    .stat-box {
+      flex: 1; min-width: 130px; background: var(--white); border: 1px solid var(--line);
+      border-radius: 14px; padding: 18px 20px;
+    }
+    .stat-num {
+      font-size: 1.8rem; font-weight: 800; color: var(--green);
+      letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1.1;
+    }
+    .stat-label { color: var(--muted); font-size: .82rem; margin-top: 4px; }
     .chart { display: grid; gap: 14px; max-width: 620px; }
     .chart-row { display: grid; grid-template-columns: 180px 1fr auto; align-items: center; gap: 12px; }
     .chart-label { font-size: .9rem; color: var(--soft-ink); }
@@ -538,6 +550,20 @@
           </div>
           <p class="section-note" data-i18n="chr.note">방문자들이 남긴 응원을 항목별로 집계해 보여줍니다. 데이터 시각화에 대한 관심을 작게 적용해 봤습니다.</p>
         </div>
+        <div class="stat-dash" id="statDash">
+          <div class="stat-box">
+            <div class="stat-num" id="statVisitors">—</div>
+            <div class="stat-label" data-i18n="stat.visitors">누적 방문자</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statGuestbook">—</div>
+            <div class="stat-label" data-i18n="stat.guestbook">방명록</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statCheers">—</div>
+            <div class="stat-label" data-i18n="stat.cheers">받은 응원</div>
+          </div>
+        </div>
         <div class="chart" id="cheerChart">
           <p class="chart-empty" id="chartEmpty" data-i18n="chr.loading">응원 현황을 불러오는 중…</p>
         </div>
@@ -715,6 +741,7 @@
         "chr.title": "Cheer stats",
         "chr.note": "Cheers left by visitors, tallied by item. A small nod to my interest in data visualization.",
         "chr.loading": "Loading cheers…",
+        "stat.visitors": "Total visitors", "stat.guestbook": "Guestbook", "stat.cheers": "Cheers received",
         "gb.title": "Guestbook",
         "gb.note": "Thanks for visiting. Leave a short note—your message is visible to everyone.",
         "gb.namePh": "Name", "gb.msgPh": "Leave a message", "gb.submit": "Post",
@@ -906,6 +933,9 @@
         </div>
         <p class="gb-msg">${escapeHtml(r.message || "")}</p>
       </li>`).join("");
+    // 대시보드: 방명록 수 반영
+    const gbStat = document.getElementById("statGuestbook");
+    if (gbStat) gbStat.textContent = rows.length.toLocaleString();
   }
 
   // 글 저장 (서버 함수 POST → Supabase insert)
@@ -1021,6 +1051,12 @@
       if (countEl && counts[id] !== undefined) countEl.textContent = counts[id];
     });
     renderChart(counts);
+    // 대시보드: 받은 응원 총합 반영
+    const cheerStat = document.getElementById("statCheers");
+    if (cheerStat) {
+      const total = Object.values(counts).reduce((s, n) => s + (Number(n) || 0), 0);
+      cheerStat.textContent = total.toLocaleString();
+    }
   }
 
   // 현재 집계 + 내가 누른 항목 불러오기
@@ -1058,6 +1094,42 @@
 
   cheerButtons.forEach(btn => btn.addEventListener("click", () => toggleCheer(btn)));
   loadCheers();
+
+  // ===== 방문자(고유) 집계 =====
+  // 브라우저 → /.netlify/functions/visits → Supabase
+  // 기존 응원 익명 식별자(VOTER_ID)를 방문자 ID로 재사용 (같은 브라우저 = 같은 방문자)
+  (function () {
+    const VISITS_API = "/.netlify/functions/visits";
+    const statEl = document.getElementById("statVisitors");
+
+    function setVisitors(n) {
+      if (statEl && typeof n === "number") statEl.textContent = n.toLocaleString();
+    }
+
+    async function trackVisit() {
+      try {
+        // 이 브라우저에서 이번 세션에 이미 기록했으면 조회만
+        const alreadyThisLoad = sessionStorage.getItem("kmu_visit_sent") === "1";
+        if (alreadyThisLoad) {
+          const res = await fetch(VISITS_API, { method: "GET" });
+          if (res.ok) { const d = await res.json(); setVisitors(d.total); }
+          return;
+        }
+        const res = await fetch(VISITS_API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ visitor_id: VOTER_ID })
+        });
+        if (res.ok) {
+          const d = await res.json();
+          setVisitors(d.total);
+          try { sessionStorage.setItem("kmu_visit_sent", "1"); } catch {}
+        }
+      } catch (e) { /* 방문자 집계 실패는 조용히 무시 */ }
+    }
+
+    trackVisit();
+  })();
   </script>
 </body>
 </html>
