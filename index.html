@@ -173,6 +173,13 @@
     }
     .contact { color: var(--ink); }
     .contact h3 { font-size: 1.5rem; margin: 0 0 4px; letter-spacing: -.04em; }
+    .map-wrap {
+      border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 10px 30px var(--card-shadow); max-width: 720px;
+    }
+    .map-wrap iframe { display: block; width: 100%; height: 340px; border: 0; }
+    .map-caption { color: var(--muted); font-size: .9rem; margin: 12px 0 0; }
+    .map-caption a { color: var(--green); font-weight: 700; text-underline-offset: 3px; }
     .contact p { margin: 0; color: var(--muted); }
     .contact a { font-weight: 800; text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
     footer { padding: 25px 0 35px; display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: .82rem; }
@@ -300,6 +307,7 @@
           <a href="#works" data-i18n="nav.works">내가 만든 프로젝트</a>
           <a href="#cheer-stats" data-i18n="nav.cheers">응원 현황</a>
           <a href="#guestbook" data-i18n="nav.guestbook">방명록</a>
+          <a href="#location" data-i18n="nav.location">위치</a>
           <a href="#contact" data-i18n="nav.contact">연락</a>
         </nav>
         <button type="button" id="langToggle" class="theme-toggle" aria-label="Switch to English" title="한국어 / English" style="width:auto; padding:0 12px; font-size:.82rem; font-weight:700;">EN</button>
@@ -327,7 +335,7 @@
           </div>
           <div class="small">STUDENT PROFILE</div>
           <h2 data-i18n="profile.name">김규빈</h2>
-          <div><a href="https://biz.kookmin.ac.kr/undergraduate/info/intro" target="_blank" rel="noopener" data-i18n="profile.dept">국민대학교 경영정보학부</a></div>
+          <div><a href="https://biz.kookmin.ac.kr/undergraduate/info/intro" target="_blank" rel="noopener" data-i18n="profile.dept">국민대학교 경영정보학부</a> <a href="#location" style="color:var(--green); font-size:.85rem; white-space:nowrap;" data-i18n="profile.mapLink">📍 위치</a></div>
           <div class="tags">
             <span class="tag">Finance &amp; Accounting</span>
             <span class="tag">AI &amp; Data Science</span>
@@ -554,6 +562,23 @@
         <ul class="gb-list" id="gbList"></ul>
       </section>
 
+      <section id="location">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">09 / Location</div>
+            <h2 class="section-title" data-i18n="loc.title">국민대학교 위치</h2>
+          </div>
+          <p class="section-note" data-i18n="loc.note">제가 공부하고 있는 국민대학교(서울 성북구 정릉로 77)입니다.</p>
+        </div>
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps?q=%EA%B5%AD%EB%AF%BC%EB%8C%80%ED%95%99%EA%B5%90&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="국민대학교 위치 지도"></iframe>
+        </div>
+        <p class="map-caption" data-i18n-html="loc.caption">서울특별시 성북구 정릉로 77 · <a href="https://www.google.com/maps/search/?api=1&query=국민대학교" target="_blank" rel="noopener">구글 지도에서 길찾기 ↗</a></p>
+      </section>
+
       <section id="contact">
         <div class="contact">
           <div>
@@ -623,7 +648,11 @@
       en: {
         "nav.about": "About", "nav.strengths": "Strengths", "nav.interests": "Interests",
         "nav.activities": "Activities", "nav.works": "Projects", "nav.cheers": "Cheers",
-        "nav.guestbook": "Guestbook", "nav.contact": "Contact",
+        "nav.guestbook": "Guestbook", "nav.location": "Location", "nav.contact": "Contact",
+        "profile.mapLink": "📍 Map",
+        "loc.title": "Kookmin University",
+        "loc.note": "Kookmin University, where I study (77 Jeongneung-ro, Seongbuk-gu, Seoul).",
+        "loc.caption": "77 Jeongneung-ro, Seongbuk-gu, Seoul · <a href=\"https://www.google.com/maps/search/?api=1&query=Kookmin University\" target=\"_blank\" rel=\"noopener\">Open in Google Maps ↗</a>",
         "hero.lead": "I'm an MIS student who's drawn to reading a company's decisions through numbers and data. On a foundation of finance and accounting, I want to add AI and data science and become someone who bridges the two fields. My greatest strength is the persistence to keep digging—trying new approaches until I reach an answer.",
         "hero.cta1": "Learn more about me ↓", "hero.cta2": "Send an email ↗",
         "profile.name": "Gyubin Kim", "profile.dept": "Kookmin Univ. · Management Information Systems",
