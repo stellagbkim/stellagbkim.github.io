@@ -88,6 +88,16 @@
     .theme-toggle:hover { border-color: var(--green); }
     .theme-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
     .header-right { display: flex; align-items: center; gap: 18px; }
+    .font-size-ctl { display: inline-flex; align-items: center; gap: 4px; }
+    .font-btn {
+      flex: none; width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
+      border: 1px solid var(--line); background: var(--white); color: var(--ink);
+      font-weight: 700; line-height: 1; padding: 0;
+    }
+    .font-btn:hover { border-color: var(--green); }
+    .font-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    .font-btn.small { font-size: .78rem; }
+    .font-btn.large { font-size: 1.05rem; }
     .hero {
       display: grid; grid-template-columns: 1.25fr .75fr; gap: 50px;
       align-items: center; padding: 92px 0 86px;
@@ -327,6 +337,10 @@
           <a href="#location" data-i18n="nav.location">위치</a>
           <a href="#contact" data-i18n="nav.contact">연락</a>
         </nav>
+        <span class="font-size-ctl">
+          <button type="button" id="fontDown" class="font-btn small" aria-label="글씨 작게" title="글씨 작게">A−</button>
+          <button type="button" id="fontUp" class="font-btn large" aria-label="글씨 크게" title="글씨 크게">A+</button>
+        </span>
         <button type="button" id="langToggle" class="theme-toggle" aria-label="Switch to English" title="한국어 / English" style="width:auto; padding:0 12px; font-size:.82rem; font-weight:700;">EN</button>
         <button type="button" id="themeToggle" class="theme-toggle" aria-label="다크 모드 전환" aria-pressed="false" title="다크/라이트 모드 전환">🌙</button>
       </div>
@@ -623,6 +637,7 @@
 
     <footer>
       <span data-i18n="footer">© 2026 김규빈 · 국민대학교 경영정보학부</span>
+      <a href="https://github.com/stellagbkim/stellagbkim.github.io" target="_blank" rel="noopener" style="color:var(--green); font-weight:700; text-decoration:none;">GitHub ↗</a>
     </footer>
   </div>
 
@@ -810,6 +825,8 @@
         btn.textContent = lang === "en" ? "한국어" : "EN";
         btn.setAttribute("aria-label", lang === "en" ? "한국어로 전환" : "Switch to English");
       }
+      // 응원 그래프도 현재 언어로 다시 그리도록 알림
+      document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: lang } }));
     }
 
     cacheKo();
@@ -1001,8 +1018,18 @@
   // 집계를 막대그래프로 렌더
   function renderChart(counts) {
     if (!chartEl || !counts) return;
+    const isEn = document.documentElement.getAttribute("lang") === "en";
+    const CHEER_LABELS_EN = {
+      "project-data-collect": "Collecting & organizing public data",
+      "project-db-build": "Building a simple database",
+      "project-record-writing": "Writing down research & lessons",
+      "project-portfolio": "One-page portfolio",
+      "work-galaga": "Galaga shooting game",
+      "work-menu": "Cafeteria sold-out alert (team)",
+      "work-livit": "Livit insurance plan (team lead)"
+    };
     const entries = Object.keys(CHEER_LABELS).map(id => ({
-      id, label: CHEER_LABELS[id], value: counts[id] || 0
+      id, label: (isEn && CHEER_LABELS_EN[id]) ? CHEER_LABELS_EN[id] : CHEER_LABELS[id], value: counts[id] || 0
     }));
     const total = entries.reduce((s, e) => s + e.value, 0);
     if (total === 0) {
@@ -1099,6 +1126,7 @@
 
   cheerButtons.forEach(btn => btn.addEventListener("click", () => toggleCheer(btn)));
   loadCheers();
+  document.addEventListener("langchange", () => loadCheers());
 
   // ===== 방문자(고유) 집계 =====
   // 브라우저 → /.netlify/functions/visits → Supabase
