@@ -637,9 +637,10 @@
 
     <footer>
       <span data-i18n="footer">© 2026 김규빈 · 국민대학교 경영정보학부</span>
-      <a href="https://github.com/stellagbkim/stellagbkim.github.io" target="_blank" rel="noopener" style="color:var(--green); font-weight:700; text-decoration:none;">GitHub ↗</a>
+      <a href="https://github.com/stellagbkim/stellagbkim.github.io" target="_blank" rel="noopener" style="display:inline-block; margin-top:12px; padding:12px 22px; background:var(--green); color:#fff; font-weight:800; font-size:1.05rem; border-radius:10px; text-decoration:none;">⭐ GitHub 저장소 보기 ↗</a>
     </footer>
-  </div>
+    </div>
+
 
   <div id="progressBar" aria-hidden="true"></div>
   <button type="button" id="toTop" aria-label="맨 위로 가기" title="맨 위로">↑</button>
@@ -1164,5 +1165,23 @@
     trackVisit();
   })();
   </script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var level = 100;
+  try { level = parseInt(localStorage.getItem("fontScale") || "100", 10); } catch (e) {}
+  if (isNaN(level)) level = 100;
+  function apply() {
+    root.style.fontSize = level + "%";
+    try { localStorage.setItem("fontScale", String(level)); } catch (e) {}
+  }
+  apply();
+  var up = document.getElementById("fontUp");
+  var down = document.getElementById("fontDown");
+  if (up) up.addEventListener("click", function () { level = Math.min(130, level + 5); apply(); });
+  if (down) down.addEventListener("click", function () { level = Math.max(85, level - 5); apply(); });
+})();
+</script>
+
 </body>
 </html>
