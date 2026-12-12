@@ -278,8 +278,13 @@
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     /* 스크롤 진행 바 */
     #progressBar {
-      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
-      background: var(--green); z-index: 1100; transition: width .1s ease;
+      position: fixed; top: 0; left: 0; height: 4px; width: 0%;
+      background: linear-gradient(90deg, #22c55e, #a3e635); z-index: 1100;
+      box-shadow: 0 0 8px rgba(163,230,53,0.7); transition: width .1s ease;
+    }
+    [data-theme="dark"] #progressBar {
+      background: linear-gradient(90deg, #4ade80, #bef264);
+      box-shadow: 0 0 10px rgba(190,242,100,0.8);
     }
     /* 맨 위로 가기 버튼 */
     #toTop {
