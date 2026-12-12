@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Livit — Life + Benefit</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap');
+
+  :root{
+    --bg:#F6FAF7;
+    --surface:#FFFFFF;
+    --line:#E3ECE4;
+    --ink:#16241C;
+    --muted:#6C7A6E;
+    --faint:#9FAC9F;
+    --green:#2E9B5C;
+    --green-soft:#E3F5EA;
+    --blue:#2461C7;
+    --blue-soft:#E6EFFC;
+    --coral:#E2553A;
+    --coral-soft:#FBE9E4;
+    --amber:#D98C12;
+    --amber-soft:#FCEFD9;
+    --navy:#13294A;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    font-family:'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(180deg,#EFF6F0 0%, #E6EFE7 100%);
+    color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    min-height:100vh; padding:40px 16px;
+  }
+
+  .phone{
+    width:390px; background:var(--bg); border-radius:36px;
+    box-shadow: 0 30px 60px -20px rgba(19,41,74,0.25), 0 0 0 1px rgba(19,41,74,0.06);
+    overflow:hidden; position:relative;
+  }
+  .statusbar{ height:30px; display:flex; align-items:center; justify-content:space-between; padding:0 22px; font-size:12px; font-weight:600; }
+  .screen{ display:none; min-height:700px; padding-bottom:84px; position:relative; }
+  .screen.active{ display:block; animation:fadeIn .25s ease; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ===== brand ===== */
+  .brand-word{
+    font-size:30px; font-weight:800; letter-spacing:-0.5px;
+    background: linear-gradient(90deg, #2E9B5C 0%, #2461C7 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .brand-tag{ font-size:11.5px; color:var(--muted); letter-spacing:1.5px; font-weight:600; margin-top:2px; }
+
+  .onboard{ display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:700px; padding:48px 32px; text-align:center; }
+  .onboard p.tagline{ font-size:14.5px; color:var(--muted); line-height:1.6; margin:14px 0 36px; max-width:280px; }
+  .cta-primary{ width:100%; padding:16px; border-radius:14px; border:none; background:var(--navy); color:#fff; font-size:15px; font-weight:600; cursor:pointer; }
+  .cta-primary:active{ transform:scale(0.98); }
+  .cta-ghost{ width:100%; padding:14px; border-radius:14px; margin-top:10px; background:transparent; border:1px solid var(--line); color:var(--ink); font-size:13.5px; font-weight:500; cursor:pointer; }
+
+  .panel{ padding:28px 24px 16px; }
+  .panel h2{ font-size:20px; font-weight:700; margin:4px 0 6px; letter-spacing:-0.3px; }
+  .panel .sub{ font-size:13px; color:var(--muted); margin:0 0 22px; line-height:1.5; }
+
+  .field{ margin-bottom:14px; }
+  .field label{ font-size:12.5px; color:var(--muted); display:block; margin-bottom:6px; font-weight:500; }
+  .field input, .field select{
+    width:100%; padding:13px 14px; border-radius:12px; border:1px solid var(--line);
+    font-size:14px; background:var(--surface); color:var(--ink); font-family:inherit;
+  }
+
+  .consent-item{ display:flex; align-items:center; gap:14px; padding:16px; border:1px solid var(--line); border-radius:14px; margin-bottom:10px; background:var(--surface); }
+  .consent-icon{ width:38px; height:38px; border-radius:10px; flex:none; display:flex; align-items:center; justify-content:center; background:var(--green-soft); color:var(--green); }
+  .consent-text{ flex:1; }
+  .consent-text .t1{ font-size:14px; font-weight:600; margin:0 0 2px; }
+  .consent-text .t2{ font-size:12px; color:var(--muted); margin:0; }
+  .toggle{ position:relative; width:42px; height:24px; border-radius:12px; background:var(--line); flex:none; cursor:pointer; transition:background .2s; }
+  .toggle.on{ background:var(--green); }
+  .toggle .knob{ position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:left .2s; box-shadow:0 1px 2px rgba(0,0,0,0.2); }
+  .toggle.on .knob{ left:21px; }
+  .legal-note{ font-size:11px; color:var(--faint); line-height:1.6; padding:14px 4px; }
+
+  .bottomnav{ position:absolute; bottom:0; left:0; right:0; height:72px; background:rgba(255,255,255,0.92); backdrop-filter:blur(8px); border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-around; padding-bottom:10px; }
+  .navitem{ display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; color:var(--faint); }
+  .navitem.active{ color:var(--navy); }
+  .navitem span{ font-size:10.5px; font-weight:500; }
+  .navitem svg{ width:21px; height:21px; }
+
+  .topbar{ display:flex; align-items:center; justify-content:space-between; padding:20px 22px 6px; }
+  .topbar .greet{ font-size:13px; color:var(--muted); }
+  .topbar .month{ font-size:18px; font-weight:700; }
+  .avatar-chip{ width:34px; height:34px; border-radius:50%; background:var(--blue-soft); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; color:var(--blue); }
+
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:18px; margin:14px 20px; padding:20px; }
+  .section-title{ display:flex; align-items:center; justify-content:space-between; padding:4px 22px 8px; margin-top:6px; }
+  .section-title h3{ font-size:15px; font-weight:700; margin:0; }
+  .section-title a{ font-size:12px; color:var(--green); font-weight:600; text-decoration:none; cursor:pointer; }
+
+  /* mascot card */
+  .mascot-card{ display:flex; gap:16px; align-items:center; }
+  .mascot-stage{ width:120px; flex:none; }
+  .mascot-info .name{ font-size:13px; color:var(--muted); margin:0 0 4px; }
+  .mascot-info .mood{ font-size:15px; font-weight:700; margin:0 0 8px; }
+  .mood-tag{ display:inline-block; font-size:11.5px; font-weight:600; padding:4px 10px; border-radius:20px; }
+
+  .price-compare{ }
+  .price-compare .row{ display:flex; justify-content:space-between; align-items:center; padding:10px 0; }
+  .price-compare .row.old{ color:var(--faint); text-decoration:line-through; font-size:14px; }
+  .price-compare .row.new .label{ font-size:13px; color:var(--muted); }
+  .price-compare .row.new .val{ font-size:26px; font-weight:700; }
+  .save-banner{ background:var(--green-soft); color:#155a32; border-radius:12px; padding:10px 14px; font-size:12.5px; font-weight:600; text-align:center; margin-top:8px; }
+
+  .pie-row{ display:flex; align-items:center; gap:18px; }
+  .pie{ width:96px; height:96px; border-radius:50%; flex:none; }
+  .legend{ flex:1; display:flex; flex-direction:column; gap:10px; }
+  .legend-item{ display:flex; align-items:center; justify-content:space-between; font-size:13px; }
+  .legend-item .dot{ width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:8px; }
+  .legend-item .pct{ font-weight:600; color:var(--muted); }
+
+  .floatbtn{ position:absolute; bottom:84px; right:18px; background:var(--navy); color:#fff; border:none; border-radius:24px; padding:10px 16px; font-size:12px; font-weight:600; display:flex; align-items:center; gap:6px; cursor:pointer; box-shadow:0 8px 18px rgba(19,41,74,0.3); z-index:5; }
+
+  /* simulator */
+  .sim-headline{ padding:20px 22px 4px; }
+  .sim-headline h2{ font-size:19px; font-weight:700; margin:0 0 4px; }
+  .sim-headline p{ font-size:12.5px; color:var(--muted); margin:0; line-height:1.5; }
+
+  .mascot-big-wrap{ display:flex; justify-content:center; padding:6px 0 4px; }
+  .mascot-big{ width:150px; }
+  .mascot-status{ text-align:center; font-size:12px; color:var(--muted); padding:0 24px 8px; line-height:1.5; min-height:32px; }
+
+  .preset-row{ display:flex; gap:8px; padding:0 20px 14px; }
+  .preset-btn{ flex:1; padding:9px 4px; border-radius:10px; border:1px solid var(--line); background:var(--surface); font-size:11px; font-weight:600; color:var(--muted); cursor:pointer; text-align:center; }
+  .preset-btn.active{ background:var(--navy); color:#fff; border-color:var(--navy); }
+
+  .sim-result{ display:flex; gap:12px; padding:6px 20px 4px; }
+  .result-box{ flex:1; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px; text-align:center; }
+  .result-box .label{ font-size:11px; color:var(--muted); margin-bottom:6px; }
+  .result-box .value{ font-size:21px; font-weight:700; }
+  .result-bar{ height:6px; border-radius:4px; background:var(--line); margin-top:8px; overflow:hidden; }
+  .result-bar .fill{ height:100%; border-radius:4px; transition:width .2s ease, background .2s ease; }
+
+  .slider-block{ margin:14px 20px; }
+  .slider-row{ display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+  .slider-row .name{ font-size:13px; font-weight:500; }
+  .slider-row .val{ font-size:12.5px; color:var(--muted); font-weight:600; }
+  input[type=range]{ width:100%; height:4px; border-radius:2px; background:var(--line); -webkit-appearance:none; outline:none; margin:8px 0 14px; }
+  input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:var(--navy); cursor:pointer; box-shadow:0 2px 5px rgba(0,0,0,0.2); }
+
+  /* portfolio */
+  .cov-item{ background:var(--surface); border:1px solid var(--line); border-radius:16px; margin:10px 20px; padding:16px; }
+  .cov-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .cov-top .name{ font-size:14px; font-weight:600; display:flex; align-items:center; gap:8px; }
+  .cov-top .name .swatch{ width:10px; height:10px; border-radius:3px; }
+  .cov-top .pct{ font-size:14px; font-weight:700; }
+  .cov-bar{ height:8px; border-radius:4px; background:var(--bg); overflow:hidden; }
+  .cov-bar .fill{ height:100%; border-radius:4px; }
+  .cov-note{ font-size:11.5px; color:var(--muted); margin-top:8px; }
+  .history-item{ display:flex; align-items:flex-start; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); margin:0 20px; }
+  .history-item:last-child{ border-bottom:none; }
+  .history-dot{ width:8px; height:8px; border-radius:50%; margin-top:6px; flex:none; }
+  .history-text .t1{ font-size:13px; font-weight:500; margin:0 0 2px; }
+  .history-text .t2{ font-size:11.5px; color:var(--muted); margin:0; }
+
+  /* challenge */
+  .challenge-hero{ margin:16px 20px; padding:20px; border-radius:18px; background:linear-gradient(135deg, #155A32 0%, #2E9B5C 100%); color:#fff; }
+  .challenge-hero .eyebrow{ font-size:11.5px; opacity:0.85; margin:0 0 6px; font-weight:600; }
+  .challenge-hero h2{ font-size:19px; font-weight:700; margin:0 0 14px; }
+  .goal-row{ display:flex; align-items:center; justify-content:space-between; font-size:12.5px; margin-bottom:6px; opacity:0.95; }
+  .goal-track{ height:8px; border-radius:4px; background:rgba(255,255,255,0.25); overflow:hidden; margin-bottom:14px; }
+  .goal-fill{ height:100%; border-radius:4px; background:#fff; }
+  .badge-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 20px; }
+  .badge-card{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px; text-align:center; }
+  .badge-card.locked{ opacity:0.45; }
+  .badge-icon{ width:40px; height:40px; border-radius:12px; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; }
+  .badge-card .name{ font-size:12px; font-weight:600; margin:0 0 2px; }
+  .badge-card .desc{ font-size:10.5px; color:var(--muted); margin:0; }
+  .discount-banner{ margin:16px 20px; padding:16px; border-radius:14px; background:var(--amber-soft); display:flex; align-items:center; gap:12px; }
+  .discount-banner .icon{ width:34px; height:34px; border-radius:10px; background:#fff; display:flex; align-items:center; justify-content:center; flex:none; }
+  .discount-banner .text .t1{ font-size:13px; font-weight:700; margin:0 0 2px; color:#7a4d09; }
+  .discount-banner .text .t2{ font-size:11.5px; color:#92620f; margin:0; }
+
+  /* recommend screen */
+  .rec-card{ background:var(--surface); border:1.5px solid var(--line); border-radius:16px; margin:12px 20px; padding:18px; }
+  .rec-card.best{ border-color:var(--green); box-shadow:0 4px 14px rgba(46,155,92,0.12); }
+  .rec-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+  .rec-top .name{ font-size:15px; font-weight:700; }
+  .rec-badge{ font-size:10.5px; font-weight:700; background:var(--green-soft); color:var(--green); padding:3px 9px; border-radius:10px; }
+  .rec-price{ font-size:22px; font-weight:700; margin:6px 0 8px; }
+  .rec-desc{ font-size:12.5px; color:var(--muted); line-height:1.6; margin:0; }
+  .rec-tags{ display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
+  .rec-tag{ font-size:11px; padding:3px 9px; border-radius:8px; background:var(--blue-soft); color:var(--blue); font-weight:600; }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="statusbar"><span>9:41</span><span>Livit</span><span>100%</span></div>
+
+  <!-- 1. ONBOARDING -->
+  <div class="screen active" id="screen-onboard">
+    <div class="onboard">
+      <svg width="64" height="64" viewBox="0 0 64 64" style="margin-bottom:14px;">
+        <defs>
+          <lineargradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2E9B5C"></stop><stop offset="100%" stop-color="#2461C7"></stop>
+          </lineargradient>
+        </defs>
+        <path d="M14 32c0-9 7-14 14-9 4 3 4 12 8 12s4-9 8-12c7-5 14 0 14 9s-7 14-14 9c-4-3-4-12-8-12s-4 9-8 12c-7 5-14 0-14-9z" fill="none" stroke="url(#lg1)" stroke-width="4" stroke-linecap="round"></path>
+        <circle cx="32" cy="14" r="4" fill="#2E9B5C"></circle>
+      </svg>
+      <div class="brand-word">Livit</div>
+      <div class="brand-tag">LIFE&nbsp;+&nbsp;BENEFIT</div>
+      <p class="tagline">내 생활이 곧 내 보험료.<br>매달 달라지는 라이프스타일에 맞춰<br>보험료와 보장이 자동으로 바뀌는 구독 보험</p>
+      <button class="cta-primary" onclick="go('screen-insurance-in')">지금 시작하기</button>
+      <button class="cta-ghost" onclick="go('screen-recommend')">아직 보험이 없어요 — 추천부터 받기</button>
+    </div>
+  </div>
+
+  <!-- 2. 현재 보험료 입력 -->
+  <div class="screen" id="screen-insurance-in">
+    <div class="panel">
+      <h2>지금 내고 있는 보험 알려주세요</h2>
+      <p class="sub">현재 보험료를 입력하면 Livit으로 전환했을 때<br>얼마나 절약되는지 바로 보여드려요.</p>
+
+      <div class="field">
+        <label>현재 가입 중인 보험</label>
+        <select id="in-product">
+          <option>실손의료보험</option>
+          <option>운전자보험</option>
+          <option>종합보험</option>
+          <option>없음 (신규 가입)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>월 보험료 (원)</label>
+        <input type="number" id="in-premium" value="30000" placeholder="예: 30000">
+      </div>
+
+      <button class="cta-primary" onclick="saveInsuranceInput(); go('screen-consent')">다음</button>
+    </div>
+  </div>
+
+  <!-- 3. 마이데이터 동의 -->
+  <div class="screen" id="screen-consent">
+    <div class="panel">
+      <h2>데이터 연동 동의</h2>
+      <p class="sub">연동한 데이터가 많을수록 더 정확한 분석과<br>더 큰 구독료 할인을 받을 수 있어요.</p>
+
+      <div class="consent-item">
+        <div class="consent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M9 18h6"></path></svg></div>
+        <div class="consent-text"><p class="t1">스마트워치 연동</p><p class="t2">운동, 수면, 심박 데이터</p></div>
+        <div class="toggle on" onclick="this.classList.toggle('on')"><div class="knob"></div></div>
+      </div>
+      <div class="consent-item">
+        <div class="consent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20"></path></svg></div>
+        <div class="consent-text"><p class="t1">카드 결제내역 연동</p><p class="t2">배달·야식·주류 결제 패턴</p></div>
+        <div class="toggle on" onclick="this.classList.toggle('on')"><div class="knob"></div></div>
+      </div>
+      <div class="consent-item">
+        <div class="consent-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"></path><circle cx="12" cy="9" r="2.5"></circle></svg></div>
+        <div class="consent-text"><p class="t1">이동/모빌리티 연동</p><p class="t2">킥보드, 이동 데이터</p></div>
+        <div class="toggle on" onclick="this.classList.toggle('on')"><div class="knob"></div></div>
+      </div>
+
+      <p class="legal-note">연동을 끄면 해당 영역은 업계 평균 기준으로 책정되며, 기본 보장(교통상해·응급입원·일상배상)은 항상 유지됩니다.</p>
+      <button class="cta-primary" onclick="go('screen-dashboard')">동의하고 시작하기</button>
+    </div>
+  </div>
+
+  <!-- 4. DASHBOARD -->
+  <div class="screen" id="screen-dashboard">
+    <div class="topbar">
+      <div><div class="greet">2026년 7월</div><div class="month">안녕하세요 👋</div></div>
+      <div class="avatar-chip">SH</div>
+    </div>
+
+    <div class="card mascot-card">
+      <div class="mascot-stage"><svg id="mascot-d" width="100%" viewBox="0 0 150 190"></svg></div>
+      <div class="mascot-info">
+        <p class="name">이번 달 나의 핏토리</p>
+        <p class="mood" id="mood-text-d">운동으로 체격이 단단해졌어요</p>
+        <span class="mood-tag" id="mood-tag-d" style="background:var(--green-soft); color:var(--green);">안정적</span>
+      </div>
+    </div>
+
+    <div class="card price-compare">
+      <div class="row old"><span>기존 보험료</span><span id="old-premium-d">30,000원</span></div>
+      <div class="row new"><span class="label">Livit 구독료</span><span class="val" id="new-premium-d">25,900원</span></div>
+      <div class="save-banner" id="save-text-d" style="background: var(--green-soft); color: rgb(21, 90, 50);">월 4,100원 절약 중이에요</div>
+    </div>
+
+    <div class="section-title"><h3>보장 포트폴리오</h3><a onclick="go('screen-portfolio')">자세히 보기 →</a></div>
+    <div class="card" style="margin-top:0;">
+      <div class="pie-row">
+        <div class="pie" style="background: conic-gradient(#2E9B5C 0% 45%, #D98C12 45% 75%, #13294A 75% 100%);"></div>
+        <div class="legend">
+          <div class="legend-item"><span><span class="dot" style="background:#2E9B5C;"></span>교통상해</span><span class="pct">45%</span></div>
+          <div class="legend-item"><span><span class="dot" style="background:#D98C12;"></span>건강관리</span><span class="pct">30%</span></div>
+          <div class="legend-item"><span><span class="dot" style="background:#13294A;"></span>일상배상</span><span class="pct">25%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="floatbtn" onclick="go('screen-sim')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="14" height="14"><path d="M4 14h4M4 14a2 2 0 100-4 2 2 0 000 4zM16 6h4M16 6a2 2 0 100 4 2 2 0 000-4zM10 18h4M10 18a2 2 0 100 4 2 2 0 000-4z"></path><path d="M8 14h12M4 6h6M4 18h2"></path></svg>
+      시뮬레이션
+    </button>
+
+    <div class="bottomnav">
+      <div class="navitem active" onclick="go('screen-dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg><span>홈</span></div>
+      <div class="navitem" onclick="go('screen-sim')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h4M4 14a2 2 0 100-4 2 2 0 000 4zM16 6h4M16 6a2 2 0 100 4 2 2 0 000-4zM10 18h4M10 18a2 2 0 100 4 2 2 0 000-4z"></path><path d="M8 14h12M4 6h6M4 18h2"></path></svg><span>시뮬레이터</span></div>
+      <div class="navitem" onclick="go('screen-portfolio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v9l6 3"></path></svg><span>보장</span></div>
+      <div class="navitem" onclick="go('screen-challenge')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"></path><path d="M5 6H3v2a4 4 0 004 4M19 6h2v2a4 4 0 01-4 4"></path></svg><span>챌린지</span></div>
+    </div>
+  </div>
+
+  <!-- 5. SIMULATOR -->
+  <div class="screen" id="screen-sim">
+    <div class="sim-headline">
+      <h2>리스크 시뮬레이터</h2>
+      <p>입력을 바꾸면 핏토리와 구독료가 실시간으로 변해요.</p>
+    </div>
+
+    <div class="mascot-big-wrap"><svg id="mascot-s" class="mascot-big" viewBox="0 0 150 190"></svg></div>
+    <div class="mascot-status" id="mascot-status-s">운동으로 체격이 단단해졌어요</div>
+
+    <div class="preset-row">
+      <div class="preset-btn active" data-age="24" data-gender="f" onclick="selectPreset(this)">20대 여자</div>
+      <div class="preset-btn" data-age="26" data-gender="m" onclick="selectPreset(this)">20대 남자</div>
+      <div class="preset-btn" data-age="78" data-gender="m" onclick="selectPreset(this)">80대 할아버지</div>
+      <div class="preset-btn" data-age="76" data-gender="f" onclick="selectPreset(this)">80대 할머니</div>
+    </div>
+
+    <div class="sim-result">
+      <div class="result-box"><div class="label">리스크 지수</div><div class="value" id="sim-risk">39</div><div class="result-bar"><div class="fill" id="sim-risk-bar" style="width: 39%; background: rgb(46, 155, 92);"></div></div></div>
+      <div class="result-box"><div class="label">예상 구독료</div><div class="value" id="sim-price">25,900원</div><div class="result-bar"><div class="fill" style="width:100%; background:var(--line);"></div></div></div>
+    </div>
+
+    <div class="slider-block">
+      <div class="slider-row"><span class="name">🏋️ 운동(헬스장 출석)</span><span class="val" id="lbl-exercise">22회</span></div>
+      <input type="range" min="0" max="30" value="22" step="1" id="sim-exercise" oninput="updateSim()">
+
+      <div class="slider-row"><span class="name">😴 평균 수면시간</span><span class="val" id="lbl-sleep">7.0시간</span></div>
+      <input type="range" min="3" max="9" value="7" step="0.5" id="sim-sleep" oninput="updateSim()">
+
+      <div class="slider-row"><span class="name">🛴 킥보드/위험 이동</span><span class="val" id="lbl-scooter">3회</span></div>
+      <input type="range" min="0" max="30" value="3" step="1" id="sim-scooter" oninput="updateSim()">
+
+      <div class="slider-row"><span class="name">🍺 음주 빈도</span><span class="val" id="lbl-alcohol">2회</span></div>
+      <input type="range" min="0" max="20" value="2" step="1" id="sim-alcohol" oninput="updateSim()">
+
+      <div class="slider-row"><span class="name">🌙 야식 빈도</span><span class="val" id="lbl-lateeat">3회</span></div>
+      <input type="range" min="0" max="20" value="3" step="1" id="sim-lateeat" oninput="updateSim()">
+
+      <div class="slider-row"><span class="name">🍔 하루 평균 칼로리</span><span class="val" id="lbl-calorie">2100kcal</span></div>
+      <input type="range" min="1500" max="3500" value="2100" step="100" id="sim-calorie" oninput="updateSim()">
+    </div>
+
+    <div class="bottomnav">
+      <div class="navitem" onclick="go('screen-dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg><span>홈</span></div>
+      <div class="navitem active" onclick="go('screen-sim')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h4M4 14a2 2 0 100-4 2 2 0 000 4zM16 6h4M16 6a2 2 0 100 4 2 2 0 000-4zM10 18h4M10 18a2 2 0 100 4 2 2 0 000-4z"></path><path d="M8 14h12M4 6h6M4 18h2"></path></svg><span>시뮬레이터</span></div>
+      <div class="navitem" onclick="go('screen-portfolio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v9l6 3"></path></svg><span>보장</span></div>
+      <div class="navitem" onclick="go('screen-challenge')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"></path><path d="M5 6H3v2a4 4 0 004 4M19 6h2v2a4 4 0 01-4 4"></path></svg><span>챌린지</span></div>
+    </div>
+  </div>
+
+  <!-- 6. PORTFOLIO -->
+  <div class="screen" id="screen-portfolio">
+    <div class="panel" style="padding-bottom:4px;"><h2>보장 포트폴리오</h2><p class="sub">생활 데이터에 따라 매달 자동으로 비중이 조정돼요.</p></div>
+    <div class="cov-item"><div class="cov-top"><span class="name"><span class="swatch" style="background:#2E9B5C;"></span>교통상해</span><span class="pct">45%</span></div><div class="cov-bar"><div class="fill" style="width:45%; background:#2E9B5C;"></div></div><div class="cov-note">킥보드 이용 감소로 지난달보다 8%p 축소</div></div>
+    <div class="cov-item"><div class="cov-top"><span class="name"><span class="swatch" style="background:#D98C12;"></span>건강관리</span><span class="pct">30%</span></div><div class="cov-bar"><div class="fill" style="width:30%; background:#D98C12;"></div></div><div class="cov-note">헬스장 출석 22회로 건강관리 특약 할인 적용</div></div>
+    <div class="cov-item"><div class="cov-top"><span class="name"><span class="swatch" style="background:#13294A;"></span>일상배상</span><span class="pct">25%</span></div><div class="cov-bar"><div class="fill" style="width:25%; background:#13294A;"></div></div><div class="cov-note">기본 보장 — 항상 유지, 변동 없음</div></div>
+    <div class="section-title"><h3>이번 달 리밸런싱 내역</h3></div>
+    <div class="card" style="margin-top:0; padding:6px 16px;">
+      <div class="history-item"><div class="history-dot" style="background:#2E9B5C;"></div><div class="history-text"><p class="t1">교통상해 보장 비중 축소</p><p class="t2">킥보드 이용 12회 → 3회 감소 반영</p></div></div>
+      <div class="history-item"><div class="history-dot" style="background:#D98C12;"></div><div class="history-text"><p class="t1">건강관리 특약 할인 적용</p><p class="t2">헬스장 출석 22회, 평균 수면 7.1시간</p></div></div>
+      <div class="history-item"><div class="history-dot" style="background:var(--faint);"></div><div class="history-text"><p class="t1">일상배상책임 보장 유지</p><p class="t2">기본 보장 항목 — 조정 대상 아님</p></div></div>
+    </div>
+    <div class="bottomnav">
+      <div class="navitem" onclick="go('screen-dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg><span>홈</span></div>
+      <div class="navitem" onclick="go('screen-sim')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h4M4 14a2 2 0 100-4 2 2 0 000 4zM16 6h4M16 6a2 2 0 100 4 2 2 0 000-4zM10 18h4M10 18a2 2 0 100 4 2 2 0 000-4z"></path><path d="M8 14h12M4 6h6M4 18h2"></path></svg><span>시뮬레이터</span></div>
+      <div class="navitem active" onclick="go('screen-portfolio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v9l6 3"></path></svg><span>보장</span></div>
+      <div class="navitem" onclick="go('screen-challenge')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"></path><path d="M5 6H3v2a4 4 0 004 4M19 6h2v2a4 4 0 01-4 4"></path></svg><span>챌린지</span></div>
+    </div>
+  </div>
+
+  <!-- 7. CHALLENGE -->
+  <div class="screen" id="screen-challenge">
+    <div class="panel" style="padding-bottom:0;"><h2>건강 챌린지</h2><p class="sub">목표를 달성하면 다음 달 구독료가 자동으로 할인돼요.</p></div>
+    <div class="challenge-hero">
+      <p class="eyebrow">이번 달 목표 · D-9</p>
+      <h2>걸음수 30만보 채우기</h2>
+      <div class="goal-row"><span>걸음수</span><span>21.4만 / 30만보</span></div>
+      <div class="goal-track"><div class="goal-fill" style="width:71%;"></div></div>
+      <div class="goal-row"><span>운동 횟수</span><span>22 / 20회 ✓</span></div>
+      <div class="goal-track"><div class="goal-fill" style="width:100%;"></div></div>
+    </div>
+    <div class="section-title"><h3>획득 뱃지</h3></div>
+    <div class="badge-grid">
+      <div class="badge-card"><div class="badge-icon" style="background:var(--green-soft);">🏋️</div><p class="name">운동왕</p><p class="desc">월 20회 이상 운동</p></div>
+      <div class="badge-card"><div class="badge-icon" style="background:var(--amber-soft);">😴</div><p class="name">꿀잠 마스터</p><p class="desc">평균 수면 7시간 이상</p></div>
+      <div class="badge-card locked"><div class="badge-icon" style="background:#F0F0EA;">📅</div><p class="name">3개월 연속</p><p class="desc">목표 3개월 연속 달성</p></div>
+      <div class="badge-card locked"><div class="badge-icon" style="background:#F0F0EA;">🛡️</div><p class="name">안전 이동왕</p><p class="desc">야간 이동 0회</p></div>
+    </div>
+    <div class="discount-banner"><div class="icon">💸</div><div class="text"><p class="t1">목표 달성 시 다음 달 1,500원 할인</p><p class="t2">걸음수 목표까지 8.6만보 남았어요</p></div></div>
+    <div class="bottomnav">
+      <div class="navitem" onclick="go('screen-dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg><span>홈</span></div>
+      <div class="navitem" onclick="go('screen-sim')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h4M4 14a2 2 0 100-4 2 2 0 000 4zM16 6h4M16 6a2 2 0 100 4 2 2 0 000-4zM10 18h4M10 18a2 2 0 100 4 2 2 0 000-4z"></path><path d="M8 14h12M4 6h6M4 18h2"></path></svg><span>시뮬레이터</span></div>
+      <div class="navitem" onclick="go('screen-portfolio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v9l6 3"></path></svg><span>보장</span></div>
+      <div class="navitem active" onclick="go('screen-challenge')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"></path><path d="M5 6H3v2a4 4 0 004 4M19 6h2v2a4 4 0 01-4 4"></path></svg><span>챌린지</span></div>
+    </div>
+  </div>
+
+  <!-- 8. 보험 추천 (미가입자) -->
+  <div class="screen" id="screen-recommend">
+    <div class="panel" style="padding-bottom:6px;">
+      <h2>당신에게 맞는 보험을 찾아드려요</h2>
+      <p class="sub">간단한 생활 패턴만 알려주시면<br>AI가 가장 적합한 보장 플랜을 추천해요.</p>
+    </div>
+
+    <div class="slider-block" style="margin-top:0;">
+      <div class="slider-row"><span class="name">🏋️ 주간 운동 빈도</span><span class="val" id="lbl-rec-exercise">3회</span></div>
+      <input type="range" min="0" max="7" value="3" step="1" id="rec-exercise" oninput="updateRecommend()">
+      <div class="slider-row"><span class="name">🛴 주간 킥보드/모빌리티</span><span class="val" id="lbl-rec-scooter">2회</span></div>
+      <input type="range" min="0" max="10" value="2" step="1" id="rec-scooter" oninput="updateRecommend()">
+      <div class="slider-row"><span class="name">🍺 주간 음주 빈도</span><span class="val" id="lbl-rec-alcohol">1회</span></div>
+      <input type="range" min="0" max="7" value="1" step="1" id="rec-alcohol" oninput="updateRecommend()">
+    </div>
+
+    <div class="section-title"><h3>추천 플랜</h3></div>
+    <div id="rec-results"></div>
+
+    <div class="bottomnav">
+      <div class="navitem" onclick="go('screen-onboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg><span>처음으로</span></div>
+      <div class="navitem active" onclick="go('screen-recommend')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"></path></svg><span>추천</span></div>
+      <div class="navitem" onclick="go('screen-insurance-in')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"></path></svg><span>가입하기</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ---------- navigation ---------- */
+function go(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id === 'screen-sim') updateSim();
+  if(id === 'screen-recommend') updateRecommend();
+}
+
+/* ---------- insurance premium compare ---------- */
+let currentPremium = 30000;
+function saveInsuranceInput(){
+  const val = parseFloat(document.getElementById('in-premium').value) || 30000;
+  currentPremium = val;
+  document.getElementById('old-premium-d').textContent = currentPremium.toLocaleString() + '원';
+}
+
+/* ---------- mascot builder (used for both dashboard + simulator svgs) ---------- */
+function mascotMarkup(p){
+  return `
+    <g id="${p}-sway" style="transform-origin:75px 175px;">
+      <ellipse cx="75" cy="178" rx="32" ry="5" fill="#000" opacity="0.08"/>
+      <rect id="${p}-leg-l" x="58" y="138" width="13" height="38" rx="6" fill="#3C5A9A"/>
+      <rect id="${p}-leg-r" x="79" y="138" width="13" height="38" rx="6" fill="#3C5A9A"/>
+      <rect id="${p}-cast" x="56" y="150" width="17" height="20" rx="5" fill="#fff" stroke="#C9C6BC" stroke-width="0.6" opacity="0"/>
+      <rect id="${p}-arm-l" x="38" y="96" width="12" height="36" rx="6" fill="#FBD8B5"/>
+      <rect id="${p}-arm-r" x="100" y="96" width="12" height="36" rx="6" fill="#FBD8B5"/>
+      <rect id="${p}-bandage-arm" x="100" y="104" width="12" height="9" rx="2" fill="#fff" stroke="#C9C6BC" stroke-width="0.5" opacity="0"/>
+      <ellipse id="${p}-belly" cx="75" cy="120" rx="0" ry="0" fill="#5B8FE0" opacity="0"/>
+      <rect id="${p}-torso" x="50" y="88" width="50" height="52" rx="16" fill="#5B8FE0"/>
+      <path id="${p}-cape" d="M50 92 Q40 118 50 138 L58 136 Q50 116 58 96Z" fill="#fff" opacity="0.9"/>
+      <circle id="${p}-head" cx="75" cy="58" r="27" fill="#FBD8B5"/>
+      <path id="${p}-hair-young" d="M48 50 Q46 26 75 24 Q104 26 102 50 Q92 34 75 34 Q58 34 48 50Z" fill="#3C2A1E"/>
+      <path id="${p}-hair-old" d="M49 52 Q47 28 75 27 Q103 28 101 52 Q92 38 75 38 Q58 38 49 52Z" fill="#C9C6BC"/>
+      <g id="${p}-hood">
+        <path d="M44 56 Q40 24 75 20 Q110 24 106 56 Q104 38 75 32 Q46 38 44 56Z" fill="#2461C7"/>
+        <circle cx="75" cy="18" r="9" fill="#BFD4F5"/>
+      </g>
+      <g id="${p}-tired" opacity="0"><ellipse cx="64" cy="62" rx="7" ry="3.5" fill="#5B6FA0" opacity="0.45"/><ellipse cx="86" cy="62" rx="7" ry="3.5" fill="#5B6FA0" opacity="0.45"/></g>
+      <g id="${p}-cheeks" opacity="0.5"><circle cx="60" cy="64" r="6.5" fill="#F4A1A1"/><circle cx="90" cy="64" r="6.5" fill="#F4A1A1"/></g>
+      <g id="${p}-eyes-normal"><circle cx="64" cy="54" r="3" fill="#2C2C2A"/><circle cx="86" cy="54" r="3" fill="#2C2C2A"/></g>
+      <g id="${p}-eyes-dizzy" opacity="0"><text x="58" y="58" font-size="11" fill="#2C2C2A">@</text><text x="80" y="58" font-size="11" fill="#2C2C2A">@</text></g>
+      <g id="${p}-eyes-cry" opacity="0"><path d="M59 51 Q64 47 69 51" stroke="#2C2C2A" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M81 51 Q86 47 91 51" stroke="#2C2C2A" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+      <g id="${p}-tears" opacity="0"><path d="M62 58 Q60 64 62 68 Q64 64 62 58Z" fill="#85B7EB"/><path d="M88 58 Q86 64 88 68 Q90 64 88 58Z" fill="#85B7EB"/></g>
+      <path id="${p}-mouth" d="M65 70 Q75 76 85 70" stroke="#2C2C2A" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <g id="${p}-sweat" opacity="0"><path d="M96 40 Q99 46 96 50 Q92 46 96 40Z" fill="#85B7EB"/></g>
+      <g id="${p}-zzz" opacity="0">
+        <text id="${p}-z1" x="98" y="30" font-size="13" fill="#85B7EB" font-weight="600">z</text>
+        <text id="${p}-z2" x="106" y="20" font-size="10" fill="#85B7EB" font-weight="600">z</text>
+        <text id="${p}-z3" x="112" y="12" font-size="8" fill="#85B7EB" font-weight="600">z</text>
+      </g>
+      <g id="${p}-yawn" opacity="0"><ellipse cx="75" cy="72" rx="9" ry="7" fill="#7A3B3B"/></g>
+    </g>
+  `;
+}
+document.getElementById('mascot-d').innerHTML = mascotMarkup('d');
+document.getElementById('mascot-s').innerHTML = mascotMarkup('s');
+
+/* ---------- mascot update logic ---------- */
+function updateMascot(p, s){
+  const exerciseLevel = s.exercise / 30;
+  const scooterLevel = s.scooter / 30;
+  const alcoholLevel = s.alcohol / 20;
+  const lateeatLevel = s.lateeat / 20;
+  const calorieLevel = Math.max(0, (s.calorie - 2300) / 1200);
+  const fatLevel = Math.min(1, lateeatLevel * 0.55 + calorieLevel * 0.6);
+  const sleepDeficit = Math.max(0, (7 - s.sleep) / 4);
+  const sleepGood = Math.max(0, (s.sleep - 7.5) / 1.5);
+
+  const muscleW = 50 + exerciseLevel * 24;
+  const torso = document.getElementById(p+'-torso');
+  torso.setAttribute('x', 75 - muscleW/2); torso.setAttribute('width', muscleW);
+
+  const bellyR = fatLevel * 24;
+  const belly = document.getElementById(p+'-belly');
+  belly.setAttribute('rx', bellyR); belly.setAttribute('ry', bellyR*0.6);
+  belly.setAttribute('opacity', bellyR > 2 ? 0.85 : 0);
+
+  const armW = 11 + exerciseLevel * 7;
+  const armL = document.getElementById(p+'-arm-l'), armR = document.getElementById(p+'-arm-r');
+  armL.setAttribute('width', armW); armR.setAttribute('width', armW);
+  armL.setAttribute('x', 75 - muscleW/2 - armW); armR.setAttribute('x', 75 + muscleW/2);
+  document.getElementById(p+'-bandage-arm').setAttribute('x', 75 + muscleW/2);
+
+  document.getElementById(p+'-cast').setAttribute('opacity', scooterLevel > 0.4 ? 1 : 0);
+  document.getElementById(p+'-bandage-arm').setAttribute('opacity', scooterLevel > 0.6 ? 1 : 0);
+  document.getElementById(p+'-tears').setAttribute('opacity', scooterLevel > 0.4 ? 1 : 0);
+  document.getElementById(p+'-eyes-cry').setAttribute('opacity', scooterLevel > 0.4 ? 1 : 0);
+
+  const dizzy = alcoholLevel > 0.3 && scooterLevel <= 0.4;
+  document.getElementById(p+'-eyes-dizzy').setAttribute('opacity', dizzy ? 1 : 0);
+  document.getElementById(p+'-eyes-normal').setAttribute('opacity', (dizzy || scooterLevel > 0.4) ? 0 : 1);
+  document.getElementById(p+'-cheeks').setAttribute('opacity', Math.max(0.5*1, Math.min(1, 0.4 + alcoholLevel*1.4)));
+
+  const sway = document.getElementById(p+'-sway');
+  const swayAmt = scooterLevel > 0.4 ? 0 : Math.min(8, alcoholLevel*14);
+  sway.style.transform = swayAmt > 0.5 ? `rotate(${swayAmt}deg)` : 'rotate(0deg)';
+
+  document.getElementById(p+'-tired').setAttribute('opacity', Math.min(0.9, sleepDeficit*1.4));
+  document.getElementById(p+'-yawn').setAttribute('opacity', sleepDeficit > 0.55 ? 1 : 0);
+  document.getElementById(p+'-mouth').setAttribute('opacity', sleepDeficit > 0.55 ? 0 : 1);
+
+  const zCount = sleepGood > 0.1 ? 3 : (sleepDeficit > 0.4 ? 1 : (sleepDeficit > 0 ? 2 : 0));
+  document.getElementById(p+'-zzz').setAttribute('opacity', zCount > 0 ? 0.9 : 0);
+  document.getElementById(p+'-z2').style.display = zCount >= 2 ? 'block' : 'none';
+  document.getElementById(p+'-z3').style.display = zCount >= 3 ? 'block' : 'none';
+
+  document.getElementById(p+'-sweat').setAttribute('opacity', exerciseLevel > 0.5 ? 0.9 : 0);
+
+  document.getElementById(p+'-hair-young').setAttribute('opacity', s.age < 50 ? 1 : 0);
+  document.getElementById(p+'-hair-old').setAttribute('opacity', s.age >= 50 ? 1 : 0);
+  document.getElementById(p+'-hood').setAttribute('opacity', s.gender === 'f' ? 1 : 0.85);
+  document.getElementById(p+'-torso').setAttribute('fill', s.gender === 'f' ? '#5B8FE0' : '#3C8F6B');
+  document.getElementById(p+'-cape').setAttribute('fill', '#fff');
+
+  if(sleepDeficit <= 0.55){
+    let mouthPath;
+    if(scooterLevel > 0.4) mouthPath = null;
+    if(dizzy) mouthPath = 'M65 73 Q75 68 85 73';
+    else if(fatLevel > 0.5 && exerciseLevel < 0.3) mouthPath = 'M66 71 L84 71';
+    else if(exerciseLevel > 0.5 && fatLevel < 0.3) mouthPath = 'M63 68 Q75 80 87 68';
+    else mouthPath = 'M65 70 Q75 76 85 70';
+    if(mouthPath) document.getElementById(p+'-mouth').setAttribute('d', mouthPath);
+  }
+
+  let score = 0;
+  score += exerciseLevel*2 - fatLevel*1.5 - alcoholLevel*1.5 - scooterLevel*1.5 + sleepGood*1.5 - sleepDeficit*1.5;
+  let moodLabel = '안정적', moodColor = ['var(--green-soft)','var(--green)'];
+  if(score < -1){ moodLabel = '주의 필요'; moodColor = ['var(--coral-soft)','var(--coral)']; }
+  else if(score < 0.5){ moodLabel = '보통'; moodColor = ['var(--amber-soft)','var(--amber)']; }
+
+  const flags = [];
+  if(exerciseLevel > 0.5) flags.push('운동으로 체격이 단단해졌어요');
+  if(fatLevel > 0.45) flags.push('야식·칼로리 과다로 체형이 변했어요');
+  if(alcoholLevel > 0.3 && scooterLevel <= 0.4) flags.push('음주가 많아 얼굴이 붉고 비틀거려요');
+  if(scooterLevel > 0.4) flags.push('위험한 이동이 많아 부상을 입었어요');
+  if(sleepDeficit > 0.4) flags.push('수면 부족으로 피곤해 보여요');
+  if(sleepGood > 0.1) flags.push('충분한 수면으로 편안해 보여요');
+  const statusText = flags.length ? flags.join(' · ') : '균형 잡힌 평범한 한 달을 보내고 있어요.';
+
+  if(p === 'd'){
+    document.getElementById('mood-text-d').textContent = statusText;
+    const tag = document.getElementById('mood-tag-d');
+    tag.textContent = moodLabel; tag.style.background = moodColor[0]; tag.style.color = moodColor[1];
+  }
+  if(p === 's'){
+    document.getElementById('mascot-status-s').textContent = statusText;
+  }
+  return score;
+}
+
+updateMascot('d', {age:28, gender:'f', exercise:22, sleep:7, scooter:3, alcohol:2, lateeat:3, calorie:2100});
+
+/* ---------- simulator ---------- */
+let simAge = 24, simGender = 'f';
+function selectPreset(el){
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  simAge = parseFloat(el.dataset.age); simGender = el.dataset.gender;
+  updateSim();
+}
+
+function updateSim(){
+  const exercise = parseFloat(document.getElementById('sim-exercise').value);
+  const sleep = parseFloat(document.getElementById('sim-sleep').value);
+  const scooter = parseFloat(document.getElementById('sim-scooter').value);
+  const alcohol = parseFloat(document.getElementById('sim-alcohol').value);
+  const lateeat = parseFloat(document.getElementById('sim-lateeat').value);
+  const calorie = parseFloat(document.getElementById('sim-calorie').value);
+
+  document.getElementById('lbl-exercise').textContent = exercise + '회';
+  document.getElementById('lbl-sleep').textContent = sleep.toFixed(1) + '시간';
+  document.getElementById('lbl-scooter').textContent = scooter + '회';
+  document.getElementById('lbl-alcohol').textContent = alcohol + '회';
+  document.getElementById('lbl-lateeat').textContent = lateeat + '회';
+  document.getElementById('lbl-calorie').textContent = calorie + 'kcal';
+
+  const stats = {age:simAge, gender:simGender, exercise, sleep, scooter, alcohol, lateeat, calorie};
+  updateMascot('s', stats);
+
+  let risk = 50;
+  risk -= exercise*0.7; risk -= (sleep-6)*3.5;
+  risk += scooter*1.1; risk += alcohol*1.3; risk += lateeat*0.7;
+  risk += Math.max(0,(calorie-2300))*0.01;
+  risk = Math.max(5, Math.min(95, Math.round(risk)));
+
+  document.getElementById('sim-risk').textContent = risk;
+  const bar = document.getElementById('sim-risk-bar');
+  bar.style.width = risk + '%';
+  let color = '#2E9B5C';
+  if(risk > 65) color = '#E2553A'; else if(risk > 40) color = '#D98C12';
+  bar.style.background = color;
+
+  const price = Math.round((20000 + risk*150)/100)*100;
+  document.getElementById('sim-price').textContent = price.toLocaleString() + '원';
+
+  document.getElementById('new-premium-d').textContent = price.toLocaleString() + '원';
+  const saved = currentPremium - price;
+  const saveBox = document.getElementById('save-text-d');
+  if(saved > 0){ saveBox.textContent = `월 ${saved.toLocaleString()}원 절약 중이에요`; saveBox.style.background='var(--green-soft)'; saveBox.style.color='#155a32'; }
+  else { saveBox.textContent = `월 ${Math.abs(saved).toLocaleString()}원 더 내고 있어요 — 생활 습관을 개선해보세요`; saveBox.style.background='var(--coral-soft)'; saveBox.style.color='#8a3424'; }
+}
+updateSim();
+
+/* ---------- recommend (non-subscribers) ---------- */
+function updateRecommend(){
+  const ex = parseFloat(document.getElementById('rec-exercise').value);
+  const sc = parseFloat(document.getElementById('rec-scooter').value);
+  const al = parseFloat(document.getElementById('rec-alcohol').value);
+  document.getElementById('lbl-rec-exercise').textContent = ex + '회';
+  document.getElementById('lbl-rec-scooter').textContent = sc + '회';
+  document.getElementById('lbl-rec-alcohol').textContent = al + '회';
+
+  const plans = [];
+  if(sc >= 4){
+    plans.push({name:'교통상해 집중 플랜', price:'19,000원~', tags:['교통상해 80%','모빌리티 이용자 추천'], desc:'킥보드·공유모빌리티 이용이 많아 교통상해 보장 비중을 높인 플랜이 적합해요.'});
+  }
+  if(ex >= 4){
+    plans.push({name:'액티브 헬스 플랜', price:'17,000원~', tags:['건강관리 특약 할인','운동인 추천'], desc:'주간 운동 빈도가 높아 건강관리 특약 할인이 가장 큰 플랜이에요.'});
+  }
+  if(al >= 3){
+    plans.push({name:'밸런스 케어 플랜', price:'24,000원~', tags:['종합 보장형'], desc:'음주 빈도가 다소 높아 사고·건강 리스크를 폭넓게 커버하는 플랜을 권장해요.'});
+  }
+  if(plans.length === 0){
+    plans.push({name:'스탠다드 라이트 플랜', price:'21,000원~', tags:['기본형','첫 가입자 추천'], desc:'전반적으로 안정적인 생활 패턴이라 기본형 플랜으로 시작해도 충분해요.'});
+  }
+
+  const html = plans.map((pl, i) => `
+    <div class="rec-card ${i===0?'best':''}">
+      <div class="rec-top"><span class="name">${pl.name}</span>${i===0?'<span class="rec-badge">최적 추천</span>':''}</div>
+      <div class="rec-price">월 ${pl.price}</div>
+      <p class="rec-desc">${pl.desc}</p>
+      <div class="rec-tags">${pl.tags.map(t=>`<span class="rec-tag">${t}</span>`).join('')}</div>
+    </div>
+  `).join('');
+  document.getElementById('rec-results').innerHTML = html;
+}
+</script>
+
+</body></html>
