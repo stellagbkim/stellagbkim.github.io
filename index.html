@@ -894,7 +894,10 @@
   // 브라우저는 Supabase를 직접 호출하지 않고, Netlify 서버 함수를 호출합니다.
   //   브라우저 → /.netlify/functions/guestbook → Supabase
   // Supabase 접속 정보(URL/secret 키)는 Netlify 환경변수에만 있고, 이 파일엔 비밀값이 없습니다.
-  const API = "/.netlify/functions/guestbook";
+  const API_BASE = 'https://stellar-travesseiro-442e91.netlify.app/.netlify/functions';
+// 개별 fetch로 작성되어 있다면 아래와 같이 도메인을 모두 붙입니다.
+// fetch('https://stellar-travesseiro-442e91.netlify.app/.netlify/functions/visits')
+// fetch('https://stellar-travesseiro-442e91.netlify.app/.netlify/functions/guestbook')
 
   const form = document.getElementById("gbForm");
   const nameEl = document.getElementById("gbName");
