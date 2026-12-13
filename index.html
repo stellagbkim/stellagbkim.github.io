@@ -57,7 +57,7 @@
       --on-green: #0f1412;
       --card-shadow: #00000040;
     }
-    * { box-sizing: border-box; }
+- { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -368,8 +368,8 @@
           <h2 data-i18n="profile.name">김규빈</h2>
           <div><a href="https://biz.kookmin.ac.kr/undergraduate/info/intro" target="_blank" rel="noopener" data-i18n="profile.dept">국민대학교 경영정보학부</a> <a href="#location" style="color:var(--green); font-size:.85rem; white-space:nowrap;" data-i18n="profile.mapLink">📍 위치</a></div>
           <div class="tags">
-            <span class="tag">Finance &amp; Accounting</span>
-            <span class="tag">AI &amp; Data Science</span>
+            <span class="tag">Finance & Accounting</span>
+            <span class="tag">AI & Data Science</span>
             <span class="tag">Global PBL</span>
           </div>
         </aside>
@@ -543,7 +543,7 @@
           </div>
         </article>
         <article class="work-card">
-          <h3 data-i18n-html="wrk.p2h">국민대 학식 품절 &amp; 알레르기 알리미 <span style="font-size:.8rem; font-weight:600; color:var(--green);">· 팀 프로젝트</span></h3>
+          <h3 data-i18n-html="wrk.p2h">국민대 학식 품절 & 알레르기 알리미 <span style="font-size:.8rem; font-weight:600; color:var(--green);">· 팀 프로젝트</span></h3>
           <p data-i18n="wrk.p2p">학생이 식당에 가기 전에 오늘 메뉴·품절 예상 시간·알레르기 정보를 미리 확인할 수 있는 웹서비스입니다. 2인 팀 프로젝트로, 저는 AWS(Amplify 배포, Lambda·DynamoDB 회원 API)와 메뉴 크롤러(GitHub Actions 자동화)를 맡았습니다.</p>
           <div class="work-actions">
             <a class="button primary" href="https://main.d3ge0y95v8622q.amplifyapp.com/" target="_blank" rel="noopener" data-i18n="wrk.siteBtn">사이트 보기 ↗</a>
@@ -754,7 +754,7 @@
         "wrk.note": "Things I built myself. Try them out and leave a cheer if you like them.",
         "wrk.p1h": "Galaga-style Shooting Game",
         "wrk.p1p": "A shooting game built with HTML Canvas and vanilla JavaScript. Try shooting down the whole enemy fleet.",
-        "wrk.p2h": "KMU Cafeteria Sold-out &amp; Allergy Alert <span style=\"font-size:.8rem; font-weight:600; color:var(--green);\">· Team project</span>",
+        "wrk.p2h": "KMU Cafeteria Sold-out & Allergy Alert <span style=\"font-size:.8rem; font-weight:600; color:var(--green);\">· Team project</span>",
         "wrk.p2p": "A web service that lets students check today's menu, estimated sold-out times, and allergy info before heading to the cafeteria. A 2-person team project; I handled AWS (Amplify deploy, Lambda·DynamoDB user API) and the menu crawler (GitHub Actions automation).",
         "wrk.p3h": "Livit — Subscription Micro-insurance <span style=\"font-size:.8rem; font-weight:600; color:var(--green);\">· Planning / Idea Collabathon</span>",
         "wrk.p3p": "A planned subscription insurance platform combining MyData and AI. It computes a monthly risk index from smartwatch, card-payment, and mobility data, lowering premiums the healthier you live. As team lead I oversaw the plan and designed the health/safety index formulas (per-metric criteria and age-group weights).",
@@ -814,7 +814,7 @@
       // 히어로 제목 (글자 애니메이션 구조라 통째 교체)
       if (heroH1) {
         if (lang === "en") {
-          heroH1.innerHTML = '<span class="h1-char" style="opacity:1">Gyubin&nbsp;Kim,</span><br><span class="h1-char" style="opacity:1">Kookmin University</span><br><em><span class="h1-char" style="opacity:1">MIS&nbsp;Student.</span></em>';
+          heroH1.innerHTML = '<span class="h1-char" style="opacity:1">Gyubin Kim,</span><br><span class="h1-char" style="opacity:1">Kookmin University</span><br><em><span class="h1-char" style="opacity:1">MIS Student.</span></em>';
         } else {
           heroH1.innerHTML = heroH1KoHTML;
         }
@@ -894,10 +894,7 @@
   // 브라우저는 Supabase를 직접 호출하지 않고, Netlify 서버 함수를 호출합니다.
   //   브라우저 → /.netlify/functions/guestbook → Supabase
   // Supabase 접속 정보(URL/secret 키)는 Netlify 환경변수에만 있고, 이 파일엔 비밀값이 없습니다.
-  const API_BASE = 'https://stellar-travesseiro-442e91.netlify.app/.netlify/functions';
-// 개별 fetch로 작성되어 있다면 아래와 같이 도메인을 모두 붙입니다.
-// fetch('https://stellar-travesseiro-442e91.netlify.app/.netlify/functions/visits')
-// fetch('https://stellar-travesseiro-442e91.netlify.app/.netlify/functions/guestbook')
+  const API = "https://stellar-travesseiro-442e91.netlify.app/.netlify/functions/guestbook";
 
   const form = document.getElementById("gbForm");
   const nameEl = document.getElementById("gbName");
@@ -923,7 +920,7 @@
   }
 
   function escapeHtml(s) {
-    return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    return s.replace(/[&<>"']/g, c => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[c]));
   }
 
   function formatDate(iso) {
@@ -1003,7 +1000,7 @@
 
   // ===== 응원(cheer) 기능 =====
   // 브라우저 → /.netlify/functions/cheers → Supabase
-  const CHEER_API = "/.netlify/functions/cheers";
+  const CHEER_API = "https://stellar-travesseiro-442e91.netlify.app/.netlify/functions/cheers";
   const cheerButtons = Array.from(document.querySelectorAll(".cheer-btn"));
 
   // 항목 id → 사람이 읽기 좋은 이름 (그래프 라벨용)
@@ -1136,7 +1133,7 @@
   // 브라우저 → /.netlify/functions/visits → Supabase
   // 기존 응원 익명 식별자(VOTER_ID)를 방문자 ID로 재사용 (같은 브라우저 = 같은 방문자)
   (function () {
-    const VISITS_API = "/.netlify/functions/visits";
+    const VISITS_API = "https://stellar-travesseiro-442e91.netlify.app/.netlify/functions/visits";
     const statEl = document.getElementById("statVisitors");
 
     function setVisitors(n) {
